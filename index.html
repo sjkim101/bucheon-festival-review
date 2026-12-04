@@ -292,7 +292,7 @@ button { font: inherit; color: inherit; }
 .chapter + .chapter { border-top: 1px solid var(--rule); }
 .section-name { margin-bottom: 8px; color: var(--accent); }
 .chapter-title { margin: 0 0 16px; }
-.comparison, .city { background: var(--pale); }
+.chapter.alt { background: var(--pale); }
 
 /* Festival Index & Articles */
 .fest-index {
@@ -550,6 +550,37 @@ button { font: inherit; color: inherit; }
   font-size: var(--note-font);
   font-weight: 600;
   color: var(--accent);
+}
+
+
+/* 그림 1: 축제 × 장소 용기 표 (v13) */
+.vt-legend { display:flex; flex-wrap:wrap; gap:6px 16px; margin:4px 0 12px; font-size:var(--note-font); color:var(--muted); }
+.vt-legend span::before { content:""; display:inline-block; width:12px; height:12px; margin-right:6px; vertical-align:-1px; }
+.vt-legend .vt-rr::before { background:var(--accent); }
+.vt-legend .vt-part::before { background:var(--accent-soft); box-shadow:inset 0 0 0 1px var(--accent); }
+.vt-legend .vt-one::before { background:var(--soft-rule); }
+.vt-legend .vt-none::before { box-shadow:inset 0 0 0 1px var(--rule); }
+.vt-scroll { overflow-x:auto; margin-left:-4px; }
+.vessel-table { width:100%; min-width:560px; border-collapse:separate; border-spacing:4px; table-layout:fixed; margin:0; }
+.vessel-table thead th { font-size:13px; font-weight:600; color:var(--muted); text-align:left; padding:0 8px 2px; line-height:1.35; vertical-align:bottom; }
+.vessel-table thead th small { display:block; font-weight:400; font-size:12px; }
+.vessel-table thead th:first-child { width:10.5rem; padding-left:0; }
+.vessel-table tbody th { font-weight:600; text-align:left; padding:0 8px 0 0; line-height:1.35; word-break:keep-all; }
+.vessel-table td { padding:10px 12px; font-size:14px; line-height:1.5; word-break:keep-all; vertical-align:middle; }
+.vessel-table td.vt-rr { background:var(--accent); color:#fff; font-weight:600; }
+.vessel-table td.vt-part { background:var(--accent-soft); box-shadow:inset 0 0 0 1px var(--accent); color:var(--accent); font-weight:600; }
+.vessel-table td.vt-one { background:var(--soft-rule); }
+.vessel-table td.vt-none { box-shadow:inset 0 0 0 1px var(--rule); color:var(--muted); }
+
+@media (max-width: 600px) {
+  .vessel-table { min-width:0; border-spacing:0; }
+  .vessel-table thead { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+  .vessel-table, .vessel-table tbody, .vessel-table tr, .vessel-table th, .vessel-table td { display:block; width:100%; }
+  .vessel-table tr { margin-bottom:14px; }
+  .vessel-table tbody th { padding:0 0 6px; font-size:15px; }
+  .vessel-table td { margin-bottom:4px; padding:8px 10px; }
+  .vessel-table td::before { content:attr(data-label); display:block; font-size:12px; font-weight:600; opacity:.8; margin-bottom:1px; }
+  .vt-scroll { margin-left:0; }
 }
 
 /* Fig 1: Clean Proportion Bars (No Overlap, 0% Axis Line) */
@@ -1142,25 +1173,9 @@ button { font: inherit; color: inherit; }
   max-width: var(--text-width);
   color: var(--ink);
 }
-.city-list dl {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, .82fr) minmax(0, 1.05fr) minmax(0, 1.05fr);
-  gap: 14px 18px;
-  padding-top: 12px;
-  border-top: 1px solid var(--soft-rule);
-}
-.city-list dt {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--muted);
-  margin-bottom: 3px;
-}
-.city-list dd {
-  margin: 0;
-  font-size: var(--figure-font);
-  line-height: 1.55;
-}
-.city-list .is-owner dd { font-weight: 600; color: var(--accent); }
+.city-list .city-explanation { margin-bottom: 10px; }
+.city-meta { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 0; font-size: 14px; line-height: 1.6; color: var(--muted); }
+.city-meta b { margin-right: 7px; font-weight: 700; color: var(--accent); }
 
 /* Footer */
 .site-footer {
@@ -1294,7 +1309,6 @@ button { font: inherit; color: inherit; }
   .story-row { grid-template-columns: 3em minmax(0, 1fr); }
   .good-note { grid-template-columns: 1fr; gap: 2px; }
   .resource-steps div { grid-template-columns: 1fr; gap: 3px; }
-  .city-list dl { grid-template-columns: 1fr 1fr; gap: 10px 14px; }
   .site-footer .wrap { flex-direction: column; align-items: flex-start; }
 }
 
@@ -1374,6 +1388,137 @@ button { font: inherit; color: inherit; }
 .annual-plan .annual-table{max-width:48em}
 .annual-sources{margin:6px 0}
 @media(max-width:470px){.annual-table{table-layout:fixed}.annual-table th,.annual-table td{padding:7px 2px;font-size:13px;line-height:1.45}.annual-table th{word-break:normal}.annual-table td:last-child{white-space:normal}.annual-table thead th{font-size:13px}.annual-table th:first-child{width:22%}.annual-table th:nth-child(2){width:24%}.annual-table th:nth-child(3){width:27%}}
+
+/* v14: 주장 순서와 현장 사진 */
+.chapter-lead { margin: 0 0 6px; max-width: var(--reading); color: var(--ink); }
+.photo { margin: 0; min-width: 0; }
+.photo a { display: block; overflow: hidden; border-radius: 4px; background: var(--surface); }
+.photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .3s ease; }
+.photo a:hover img { transform: scale(1.025); }
+.photo figcaption { margin-top: 7px; font-size: var(--note-font); line-height: 1.5; color: var(--muted); }
+.photo figcaption b { display: block; margin-bottom: 1px; font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .01em; }
+.photo-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 14px; margin-top: 26px; }
+.photo-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.photo-grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.photo-credit { margin-top: 12px; font-size: 13px; color: var(--muted); }
+.hero-photos { display: grid; gap: 18px; }
+.hero-photos .photo img { aspect-ratio: 3 / 2; }
+.hero-photos .photo figcaption { font-size: 14px; }
+.where-photos { max-width: var(--page-width); }
+.reuse-photos, .survey-photos { max-width: var(--plot-width); margin-bottom: 8px; }
+.survey-photos { margin-top: 18px; }
+.remain-group, .remain-products { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); column-gap: clamp(24px, 4vw, 52px); align-items: start; padding: 30px 0; border-top: 1px solid var(--rule); }
+.remain-group:first-of-type { margin-top: 26px; }
+.remain-group .photo-grid, .remain-products .photo-grid { margin-top: 4px; }
+.remain-text h3 { margin: 0 0 8px; }
+.remain-text h3 span { display: block; margin-bottom: 2px; font-size: var(--note-font); font-weight: 650; color: var(--accent); letter-spacing: .01em; }
+.remain-text > p { margin: 0 0 10px; }
+.remain-facts { margin: 10px 0 0; }
+.remain-facts div { display: grid; grid-template-columns: 9.6em minmax(0, 1fr); gap: 12px; padding: 9px 0; border-top: 1px solid var(--soft-rule); font-size: 16px; line-height: 1.6; }
+.remain-facts dt { font-weight: 700; font-size: 15px; }
+.remain-facts dd { margin: 0; }
+.remain-products { margin-top: 8px; padding: 26px clamp(18px, 2.4vw, 28px); background: var(--pale); border: 1px solid var(--soft-rule); border-radius: 4px; }
+.remaining > .wrap > .source { margin-top: 18px; }
+.plan-sources { list-style: none; padding: 0; margin: 26px 0 0; max-width: var(--plot-width); counter-reset: plansrc; }
+.plan-sources > li { counter-increment: plansrc; position: relative; padding: 22px 0 22px 3.2rem; border-top: 1px solid var(--rule); }
+.plan-sources > li::before { content: "0" counter(plansrc); position: absolute; left: 0; top: 22px; font-size: 22px; font-weight: 700; color: var(--accent); line-height: 1.3; }
+.plan-kicker { margin: 0 0 4px; font-size: var(--note-font); font-weight: 650; color: var(--accent); }
+.plan-sources h3 { margin: 0 0 8px; }
+.plan-sources p { max-width: var(--reading); }
+.plan-sources ul { margin: 6px 0 0; padding-left: 1.15rem; max-width: var(--reading); }
+.plan-sources ul li + li { margin-top: 3px; }
+.plan-sources blockquote { margin: 14px 0 0; padding: 10px 0 10px 16px; border-left: 3px solid var(--accent); max-width: var(--reading); font-size: 16px; line-height: 1.65; }
+.plan-sources blockquote cite { display: block; margin-top: 4px; font-size: 13px; font-style: normal; color: var(--muted); }
+.plan-reading { max-width: var(--plot-width); margin-top: 8px; padding: 22px clamp(18px, 2.4vw, 28px); background: var(--paper); border: 1px solid var(--soft-rule); border-top: 3px solid var(--accent); border-radius: 4px; }
+.plan-reading h3 { margin: 0 0 8px; }
+.plan-reading p + p { margin-top: 10px; }
+.plan > .wrap > .source { margin-top: 14px; max-width: var(--plot-width); }
+.plan .policy-directory { max-width: var(--plot-width); margin-top: 40px; }
+.policy-directory > h3 { font-size: clamp(20px, 1.8vw, 24px); letter-spacing: -.025em; line-height: 1.4; margin: 0; }
+.goal-row h4 { font-size: 16px; line-height: 1.45; margin: 0 0 3px; font-weight: 680; }
+.goal-row h4 span { font-weight: 550; color: var(--muted); font-size: 14px; margin-right: 4px; }
+.fest-photos { margin-top: 26px; padding-top: 16px; border-top: 1px dashed var(--soft-rule); }
+.fest-photos-title { margin: 0; font-size: var(--note-font); font-weight: 700; color: var(--muted); }
+.fest-photos .photo-grid { margin-top: 10px; }
+@media (max-width: 860px) {
+  .photo-grid, .photo-grid.cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero-photos { grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 28px; }
+  .hero-photos .photo img { aspect-ratio: 4 / 3; }
+  .remain-group, .remain-products { grid-template-columns: 1fr; row-gap: 18px; }
+}
+@media (max-width: 560px) {
+  .photo-grid { gap: 16px 10px; }
+  .photo figcaption { font-size: 13px; }
+  .remain-facts div { grid-template-columns: 1fr; gap: 2px; }
+  .plan-sources > li { padding-left: 0; padding-top: 46px; }
+}
+@media (prefers-reduced-motion: reduce) { .photo img { transition: none; } }
+@media print {
+  .photo, .remain-group, .plan-sources > li, .plan-reading { break-inside: avoid; }
+  .photo a:hover img { transform: none; }
+}
+
+/* v15: 목적·제안 먼저, 효과 */
+.hero-purpose { margin-top: 20px; font-size: clamp(18px, 1.7vw, 21px); line-height: 1.55; max-width: var(--reading); }
+.hero-copy .hero-intro { margin-top: 10px; }
+.hero-copy .hero-finding { margin-top: 14px; }
+.hero-proposals { align-self: start; background: var(--paper); border: 1px solid var(--soft-rule); border-top: 4px solid var(--accent); border-radius: 4px; padding: 18px clamp(18px, 2.2vw, 26px) 10px; }
+.hero-proposals h2 { margin: 0 0 2px; font-size: var(--small-title); }
+.hero-proposals ol { list-style: none; padding: 0; margin: 0; counter-reset: hp; }
+.hero-proposals li { counter-increment: hp; position: relative; padding: 14px 0 14px 2.7rem; border-top: 1px solid var(--soft-rule); }
+.hero-proposals li:first-child { border-top: 0; }
+.hero-proposals li::before { content: "0" counter(hp); position: absolute; left: 0; top: 12px; font-size: 23px; font-weight: 700; line-height: 1.3; color: var(--accent); }
+.hero-proposals li > a { font-size: 18px; font-weight: 700; line-height: 1.45; color: var(--ink); text-decoration: none; }
+.hero-proposals li > a:hover { text-decoration: underline; }
+.hero-proposals li p { margin: 5px 0 0; font-size: 15px; line-height: 1.6; color: var(--muted); }
+.hero-proposals li p b { color: var(--accent); margin-right: .45em; }
+.hero-impact { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1.3fr); gap: 16px; margin-top: 30px; }
+.impact-group { background: var(--paper); border: 1px solid var(--soft-rule); border-radius: 4px; padding: 16px 20px 18px; }
+.impact-group.is-expand { background: var(--accent-soft); }
+.impact-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0 0 10px; font-size: 15px; line-height: 1.4; font-weight: 700; color: var(--accent); letter-spacing: 0; }
+.impact-head a { font-size: 14px; font-weight: 600; white-space: nowrap; }
+.impact-group dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; }
+.impact-group.is-expand dl { grid-template-columns: 1fr; }
+.impact-group dt { font-size: var(--stat); font-weight: 700; line-height: 1.15; letter-spacing: -.02em; color: var(--ink); }
+.impact-group dd { margin: 5px 0 0; font-size: 14px; line-height: 1.55; color: var(--muted); }
+.sub-head { margin: 46px 0 8px; font-size: clamp(21px, 2.2vw, 26px); line-height: 1.4; letter-spacing: -.02em; }
+.why .remain-products { background: var(--paper); }
+.remain-text h4 { margin: 0 0 8px; font-size: var(--small-title); line-height: 1.44; letter-spacing: -.02em; }
+.remain-text h4 span { display: block; margin-bottom: 2px; font-size: var(--note-font); font-weight: 650; color: var(--accent); letter-spacing: .01em; }
+.to-proposal { display: inline-block; margin: 10px 14px 0 0; font-size: 14px; font-weight: 700; }
+.effect-cards { list-style: none; padding: 0; margin: 26px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.effect-cards li { display: flex; flex-direction: column; background: var(--paper); border: 1px solid var(--soft-rule); border-top: 3px solid var(--accent); border-radius: 4px; padding: 16px 16px 14px; }
+.effect-num { margin: 0; font-size: var(--stat); font-weight: 700; line-height: 1.1; letter-spacing: -.02em; color: var(--accent); }
+.effect-num span { margin-left: 2px; font-size: 16px; font-weight: 650; letter-spacing: 0; }
+.effect-cards h3 { margin: 8px 0 6px; font-size: 17px; line-height: 1.45; }
+.effect-cards li > p:not(.effect-num) { margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted); }
+.effect-cards li > a { margin-top: auto; padding-top: 10px; font-size: 14px; }
+.reuse .sub-head + .resource-steps { margin-top: 10px; }
+.expand-table { width: 100%; max-width: var(--plot-width); border-collapse: collapse; margin-top: 10px; font-size: 15px; line-height: 1.6; }
+.expand-table th, .expand-table td { text-align: left; vertical-align: top; padding: 12px 14px 12px 0; border-top: 1px solid var(--soft-rule); }
+.expand-table thead th { padding-bottom: 6px; border-top: 0; font-size: 13px; font-weight: 650; color: var(--muted); }
+.expand-table tbody th { width: 10.5em; font-weight: 700; }
+.expand-table td:nth-child(2) { width: 15em; }
+.expand-table tbody tr:last-child > * { border-bottom: 1px solid var(--soft-rule); }
+.expand-table strong { color: var(--accent); }
+.expand-city { max-width: var(--plot-width); margin-top: 38px; padding: 22px clamp(18px, 2.4vw, 28px); background: var(--pale); border: 1px solid var(--soft-rule); border-radius: 4px; }
+.expand-city h3 { margin: 0 0 8px; }
+.expand-city p + p { margin-top: 10px; }
+@media (max-width: 1000px) { .effect-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 860px) {
+  .hero-impact { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .impact-group dl { grid-template-columns: 1fr; gap: 12px; }
+  .effect-cards { grid-template-columns: 1fr; }
+  .expand-table thead { display: none; }
+  .expand-table, .expand-table tbody, .expand-table tr, .expand-table th, .expand-table td { display: block; width: auto; }
+  .expand-table tr { padding: 10px 0; border-top: 1px solid var(--rule); }
+  .expand-table th, .expand-table td { padding: 3px 0; border: 0; }
+  .expand-table tbody tr:last-child > * { border-bottom: 0; }
+  .expand-table td::before { content: attr(data-label); display: block; font-size: 12px; font-weight: 650; color: var(--muted); }
+}
+@media print { .effect-cards li, .impact-group, .expand-table tr, .hero-proposals li { break-inside: avoid; } }
 </style>
 <style>
 /* The city's printed goal artwork retains its own colour. Warm brown marks
@@ -1551,10 +1696,13 @@ button { font: inherit; color: inherit; }
 <div class="toc">
 <nav aria-label="본문 목차" class="wrap">
 <a aria-current="location" href="#overview">한눈에</a>
+<a href="#city">제안</a>
+<a href="#why">왜: 현장</a>
+<a href="#plan">왜: 시 계획</a>
+<a href="#reusable">9월 효과</a>
+<a href="#expand">넓히면</a>
 <a href="#festivals">네 축제</a>
-<a href="#comparison">함께 보면</a>
-<a href="#reusable">다회용기</a>
-<a href="#city">부천시에 제안</a>
+<a href="#comparison">현장 지표</a>
 </nav>
 <div aria-hidden="true" class="toc-progress"><i id="toc-progress-bar"></i></div>
 </div>
@@ -1567,47 +1715,346 @@ button { font: inherit; color: inherit; }
 <p class="overline">2026 부천 국제축제 지속가능성 모니터링</p>
 <h1 id="overview-title"><span>부천의 네 축제에서 찾은</span> <span>2027년 운영 과제</span></h1>
 <nav class="report-scope" aria-label="지표 바로가기"><a href="methods.html#data-comparison">축제 현장 지표 <strong>20개</strong></a><a href="#policy-topics">부천시 정책 지표 <strong>7개</strong></a></nav>
-<p class="hero-intro">부천시와 축제 주최 측이 2027년 축제를 준비할 때 무엇부터 바꾸면 좋을지 제안합니다. 축제에서 쓰고 버리는 그릇과 컵을 줄이고, 관객이 행사장을 오가거나 안내를 받을 때 겪는 불편을 덜기 위해서입니다.</p>
-<p class="hero-finding"><strong>네 축제 모두 일회용품을 줄일 과제가 남았습니다.</strong> 푸드트럭에 다회용기를 빌려준 9월 만화축제는 다회용기 평가 17건 중 15건이 ‘양호’ 이상이었고, 7월과 10월은 2건 이하였습니다.</p>
-<p class="hero-follow">부천시지속가능발전협의회 모니터링단은 7월·9월·10월 축제를 경제 3개, 사회 8개, 환경 9개 현장 지표로, 3월 로드레이스는 영역별 점수와 현장 기록으로 살폈습니다.</p>
-<div class="proposals-short">
+<p class="hero-purpose"><strong>2027년 부천 축제를 준비하는 부천시와 축제 주최 측에 드리는 제안입니다.</strong></p>
+<p class="hero-intro">부천시지속가능발전협의회 모니터링단은 2026년 부천의 네 국제축제에서 경제·사회·환경을 현장 지표로 살폈고, 9월 만화축제에서는 푸드트럭에 다회용기를 직접 빌려주고 돌려받았습니다.</p>
+<p class="hero-finding"><strong>네 축제의 먹거리와 물 공간은 대부분 일회용품을 썼습니다.</strong> 먹거리 구역 전체에 다회용기를 빌려주고 반납 부스를 둔 곳은 9월 만화축제 푸드트럭존 한 곳이었고, 빌려준 그릇의 99% 넘게 회수했습니다.</p>
+</div>
+<div class="hero-proposals">
 <h2>2027년 제안</h2>
 <ol>
-<li><a href="#plan-reuse">다회용기 사용을 축제 운영계획의 기본 조건으로 정하기</a></li>
-<li><a href="#agree-shops">다회용기 대여·반납을 행사장 곳곳과 축제 연계 시설까지 넓히기</a></li>
-<li><a href="#next-pilot">모니터링단 의견을 바탕으로 다음 실증사업을 골라 시행하기</a></li>
+<li><a href="#plan-reuse">다회용기 사용을 축제 운영계획의 기본 조건으로 정하기</a><p><b>왜</b>9월 만화축제에서 대여·반납 방식을 시험해 회수율과 시민 반응을 확인했고, 부천시 계획에도 같은 제안이 있습니다.</p></li>
+<li><a href="#agree-shops">다회용기 대여·반납을 행사장 곳곳과 축제 연계 시설까지 넓히기</a><p><b>왜</b>일회용품은 실내·상설 매장, 급수대, 반납 동선에 남았습니다.</p></li>
+<li><a href="#next-pilot">모니터링단 의견을 바탕으로 다음 실증사업을 골라 시행하기</a><p><b>왜</b>로드레이스 급수대에는 종이컵이 흩어졌고, 외국어 안내와 이동 여건은 축제마다 평가가 갈렸습니다.</p></li>
 </ol>
 </div>
 </div>
-<div class="hero-plot"><section aria-labelledby="pilot-record-title" class="pilot-readout">
-<h2 id="pilot-record-title">9월 만화축제 다회용기 대여 실적</h2>
-<p class="pilot-back">3월 로드레이스와 7월 판타스틱영화제 현장을 살핀 협의회는 9월 만화축제 푸드트럭에 다회용기를 빌려주고 반납 부스를 운영했습니다. 현장 설문에서는 다음 축제에서도 다회용기를 이용할 생각인지 물었습니다.</p>
-<div class="pilot-number"><strong>14,600<span class="pilot-unit">개</span></strong> <span>공급</span></div>
-<p class="pilot-items">다회용 그릇 9,700개 · 컵 4,600개 · 접시 300개<br/><small>다회용기 대여·세척 업체 라라워시에서 빌림</small></p>
-<p class="pilot-back">업체가 분실로 청구한 그릇 58개·컵 241개·컵 뚜껑 427개 외에는 모두 회수했습니다.</p>
-<a class="pilot-jump" href="#fig4-supply">품목별 장부 보기</a>
-</section>
-<section class="policy-directory" id="policy-topics" aria-labelledby="policy-lead-title">
-<h2 id="policy-lead-title">축제 자료와 함께 읽을 부천시 정책 지표 7개</h2>
-<p class="directory-intro">각 지표에서 시의 집계 기준과 축제 현장 자료를 함께 볼 수 있습니다.</p>
-<ul class="goals-list"><li class="goal-row"><div><h3><span>목표 12</span> 지속가능한 소비와 생산</h3><ul class="indicator-links"><li><a href="methods.html#city-reuse">지역축제 중 다회용기 의무 시행 행사 수</a></li><li><a href="methods.html#city-waste">생활폐기물 발생량</a></li><li><a href="methods.html#city-local">지역화폐(부천페이) 발행액</a></li><li><a href="methods.html#city-products">공정무역 제품 판매처의 개수</a></li></ul></div></li><li class="goal-row"><div><h3><span>목표 10</span> 차별 없는 도시</h3><ul class="indicator-links"><li><a href="methods.html#city-access">장애인 편의시설 협의 건수</a></li></ul></div></li><li class="goal-row"><div><h3><span>목표 11</span> 안전한 문화도시</h3><ul class="indicator-links"><li><a href="methods.html#city-safety">지역안전지수</a></li></ul></div></li><li class="goal-row"><div><h3><span>목표 13</span> 기후위기 대응</h3><ul class="indicator-links"><li><a href="methods.html#city-climate">온실가스 배출량</a></li></ul></div></li></ul></section>
-</div>
-</div>
-<div class="projection-band"><div class="pilot-quick-carbon">
-<h3>그릇과 컵을 바꿨을 때의 탄소 효과 <small>조건부 추정</small></h3>
-<dl class="impact-summary">
-<div><dt><a aria-label="그릇의 탄소 효과 계산 근거 보기" href="#sept-bowls">그릇</a></dt><dd><strong>약 180kg CO₂e 감소</strong><br/>다회용 그릇 9,700개가 일회용 종이그릇을 한 번씩 대신할 때 · 유럽 연구 기준</dd></div>
-<div><dt><a aria-label="컵의 탄소 효과 계산 근거 보기" href="#sept-carbon">컵</a></dt><dd><strong>39.1kg CO₂e 감소</strong><br/>컵 4,600개가 일회용 플라스틱 컵을 한 번씩 대신하고 대여 컵을 평균 5회 쓸 때 · 국내 연구 기준</dd></div>
+<div class="hero-impact">
+<section class="impact-group" aria-labelledby="impact-sept">
+<h2 class="impact-head" id="impact-sept">9월 만화축제 다회용기의 효과 <a href="#reusable">자세히 ↓</a></h2>
+<dl>
+<div><dt>14,600개</dt><dd>푸드트럭에 제공한 다회용 그릇·컵·접시</dd></div>
+<div><dt>83.1%</dt><dd>다음에도 이용하겠다는 설문 응답(795건 중 661건)</dd></div>
+<div><dt>약 0.22t</dt><dd>그릇·컵이 일회용기를 한 번씩 대신했을 때 줄어든 온실가스(CO₂e) · 조건부 추정</dd></div>
 </dl>
+</section>
+<section class="impact-group is-expand" aria-labelledby="impact-expand">
+<h2 class="impact-head" id="impact-expand">세 행사로 넓히면 <a href="#expand">자세히 ↓</a></h2>
+<dl><div><dt>연 약 0.67t</dt><dd>일회용 그릇 29,100개·컵 13,800개를 대신할 때 줄일 수 있는 온실가스(CO₂e) · 조건부 추정</dd></div></dl>
+</section>
 </div>
-<div class="annual-jump"><h2>2027년, 세 행사에서 쓴다면 <small>조건부 추정</small></h2><p>세 행사에서 9일간 만화축제의 하루 평균 공급량만큼 일회용 종이그릇과 일회용 컵을 대신하면 연간 약 <strong>0.67t CO₂e</strong>를 줄일 수 있습니다. 새로 넓히는 두 행사 몫은 약 0.45t입니다.</p><a href="#annual-plan">세 행사와 연간 계산 근거 보기</a></div></div>
 </div>
 </section>
-<!-- 2. 네 축제 -->
-<section aria-labelledby="festivals-title" class="chapter" id="festivals">
+<!-- 2. 2027년 제안 -->
+<section aria-labelledby="city-title" class="chapter city" id="city">
+<div class="wrap">
+<p class="section-name">2027년 제안</p>
+<h2 class="chapter-title narrow" id="city-title">2027년에는 다회용기 전환을 핵심 과제로 삼고 다음 실증사업을 정해 주세요</h2>
+<p>부천시는 ‘지역축제 중 다회용기 의무 시행 행사 수’를 정책 지표로 삼았고, 탄소중립 녹색성장 기본계획 부록에는 축제 다회용기 재사용 지원을 추가사업으로 제안했습니다. 만화축제의 대여·반납 경험을 바탕으로, 어떤 조건을 축제 운영계획에 담을지 제안합니다. <a class="evidence-link" href="#plan">부천시 계획 보기 ↓</a> <a class="evidence-link" href="methods.html#city-reuse">다회용기 의무 시행 행사 수의 집계 기준 보기</a></p>
+<ol class="city-list">
+<li>
+<h3 id="plan-reuse">다회용기 사용을 축제 운영계획의 기본 조건으로 정하기</h3>
+<p class="city-explanation">식음 부스나 급수대가 있는 축제부터 어떤 용기를 빌려주고 어디서 돌려받을지 운영계획에 정해 주세요. <a href="#reusable">만화축제 다회용기 대여 결과와 설문 <span class="nowrap">보기 ↓</span></a> · <a href="#expand">넓힐 때의 효과 보기 ↓</a></p>
+<p class="city-meta"><span><b>누가</b>부천시, 주최 측</span><span><b>확인할 수치</b>다회용기 사용 조건을 넣은 행사 수</span></p>
+</li>
+<li>
+<h3 id="agree-shops">다회용기 대여·반납을 행사장 곳곳과 축제 연계 시설까지 넓히기</h3>
+<p class="city-explanation">만화축제에서는 야외 푸드트럭에서 다회용기를 썼고, 박물관 안 식당과 카페에서는 일회용기를 썼습니다. 주최 측과 시설 운영자가 야외 부스, 박물관 식당·카페, 영화관 매점 가운데 어디서 다회용기를 제공할지 함께 정해 주세요. 반납 장소는 관객이 행사장과 시설 사이를 오가는 길에 마련해 주세요. <a href="#remaining">일회용품이 남은 곳 보기 ↓</a> · <a href="#comics">만화축제·영화제 현장 결과 <span class="nowrap">보기 ↓</span></a></p>
+<p class="city-meta"><span><b>누가</b>주최 측, 시설 운영자</span><span><b>확인할 수치</b>참여한 부스·매장 수와 반납 장소 수</span></p>
+</li>
+<li>
+<h3 id="next-pilot">모니터링단 의견을 바탕으로 다음 실증사업을 골라 시행하기</h3>
+<p class="city-explanation">2027년 실증사업을 고를 때 <a href="#road">로드레이스 급수대 다회용 컵</a>, 외국어 안내, 이동 여건을 후보로 놓고, 시험할 장소와 결과를 확인할 방법을 사업 전에 정해 주세요. <a href="#remain-guide">안내와 이동 평가 보기 ↓</a></p>
+<p class="city-meta"><span><b>누가</b>부천시, 주최 측</span><span><b>확인할 수치</b>시험한 장소 수와 시험 전후 현장 평가 결과</span></p>
+</li>
+</ol>
+</div>
+</section>
+<!-- 3. 왜: 현장 -->
+<section aria-labelledby="where-title" class="chapter why alt" id="why">
+<div class="wrap">
+<p class="section-name">왜 이런 제안을 했나 ① 현장</p>
+<h2 class="chapter-title narrow" id="where-title">네 축제의 먹거리와 물 공간은 대부분 일회용품을 썼습니다</h2>
+<p class="chapter-lead">모니터링단은 축제마다 먹거리를 파는 곳과 물을 주는 곳에서 어떤 용기를 쓰는지 살폈습니다. 다회용기 점수를 축제끼리 견주는 대신, 어디서 어떤 용기를 썼는지를 정리했습니다.</p>
+<figure aria-describedby="fig1-desc" aria-labelledby="fig1-title" class="v4-plot" id="fig1">
+<figcaption>
+<span class="v4-number">그림 1</span>
+<span class="v4-chart-title" id="fig1-title">먹거리 구역 전체에 다회용기를 빌려주고 돌려받은 곳은 9월 만화축제 푸드트럭존뿐이었습니다</span>
+</figcaption>
+<p class="v4-sr" id="fig1-desc">네 축제에서 먹거리와 물을 낸 곳별로 쓴 용기입니다. 3월 로드레이스는 푸드트럭과 급수지 모두 일회용이었습니다. 7월 판타스틱영화제는 일부 부스만 다회용 컵을 썼고 영화관에서는 다회용기가 없었습니다. 9월 만화축제는 푸드트럭존에서 다회용기를 빌려주고 돌려받았지만 박물관 식당·카페와 메인 음료 부스는 일회용이었습니다. 10월 애니메이션페스티벌은 축제가 운영한 먹거리 부스가 없었고 상설 매장과 정수기는 일회용이었습니다.</p>
+<div aria-hidden="true" class="vt-legend"><span class="vt-rr">다회용기 대여·반납 운영</span><span class="vt-part">일부 시도</span><span class="vt-one">일회용</span><span class="vt-none">해당 없음·기록 없음</span></div>
+<div class="vt-scroll"><table class="vessel-table">
+<caption class="v4-sr">축제별·장소별로 쓴 용기</caption>
+<thead><tr><th scope="col">축제</th><th scope="col">야외 먹거리<small>푸드트럭·부스</small></th><th scope="col">실내·상설 매장</th><th scope="col">물<small>급수대·정수기</small></th></tr></thead>
+<tbody><tr><th scope="row">3월 로드레이스</th><td data-label="야외 먹거리" class="vt-one"><span class="v4-sr">일회용: </span>푸드트럭 15곳 모두 일회용기</td><td data-label="실내·상설 매장" class="vt-none"><span class="v4-sr">해당 없음: </span>해당 없음</td><td data-label="물" class="vt-one"><span class="v4-sr">일회용: </span>급수지 종이컵, 일회용 생수</td></tr><tr><th scope="row">7월 판타스틱영화제</th><td data-label="야외 먹거리" class="vt-part"><span class="v4-sr">일부 시도: </span>일부 부스만 다회용 컵, 일반 쓰레기로 버려짐</td><td data-label="실내·상설 매장" class="vt-one"><span class="v4-sr">일회용: </span>영화관에서 다회용기 없음</td><td data-label="물" class="vt-none"><span class="v4-sr">기록 없음: </span>기록 없음</td></tr><tr><th scope="row">9월 만화축제</th><td data-label="야외 먹거리" class="vt-rr"><span class="v4-sr">대여·반납 운영: </span>모든 푸드트럭에 협의회가 빌려주고 반납 부스 운영</td><td data-label="실내·상설 매장" class="vt-one"><span class="v4-sr">일회용: </span>박물관 식당·카페, 메인 음료 부스 일회용</td><td data-label="물" class="vt-none"><span class="v4-sr">기록 없음: </span>푸드트럭존 근처 음수대 없음</td></tr><tr><th scope="row">10월 애니메이션페스티벌</th><td data-label="야외 먹거리" class="vt-none"><span class="v4-sr">해당 없음: </span>축제가 운영한 먹거리 부스 없음</td><td data-label="실내·상설 매장" class="vt-one"><span class="v4-sr">일회용: </span>CGV 매점·박물관 카페 일회용</td><td data-label="물" class="vt-one"><span class="v4-sr">일회용: </span>정수기에 종이컵</td></tr></tbody>
+</table></div>
+<p class="v4-fig-note">결과보고서와 모니터링단 현장 기록에서 옮겼습니다. 축제끼리 다회용기 점수를 견주지 않은 이유는 <a href="methods.html#data-reuse">자료와 방법</a>에 있습니다.</p>
+</figure>
+<div class="photo-grid where-photos"><figure class="photo"><a href="img/p17-1600.jpg" aria-label="급수지 앞 도로에 흩어진 종이컵 사진 크게 보기"><img src="img/p17-800.jpg" width="600" height="800" alt="급수지 앞 도로에 흩어진 종이컵" loading="lazy" decoding="async"></a><figcaption><b>3월 로드레이스</b>급수지 앞 도로에 흩어진 종이컵</figcaption></figure><figure class="photo"><a href="img/p107-1600.jpg" aria-label="참가자에게 나눠 준 일회용 생수 사진 크게 보기"><img src="img/p107-800.jpg" width="800" height="600" alt="참가자에게 나눠 준 일회용 생수" loading="lazy" decoding="async"></a><figcaption><b>3월 로드레이스</b>참가자에게 나눠 준 일회용 생수</figcaption></figure><figure class="photo"><a href="img/p36-1600.jpg" aria-label="다회용기를 쓴 부스에 쌓인 쓰레기 사진 크게 보기"><img src="img/p36-800.jpg" width="800" height="600" alt="다회용기를 쓴 부스에 쌓인 쓰레기" loading="lazy" decoding="async"></a><figcaption><b>7월 판타스틱영화제</b>다회용기를 쓴 부스에 쌓인 쓰레기</figcaption></figure><figure class="photo"><a href="img/p108-1600.jpg" aria-label="일회용 병과 캔에 담긴 무료 음료 사진 크게 보기"><img src="img/p108-800.jpg" width="600" height="800" alt="일회용 병과 캔에 담긴 무료 음료" loading="lazy" decoding="async"></a><figcaption><b>7월 판타스틱영화제</b>일회용 병과 캔에 담긴 무료 음료</figcaption></figure><figure class="photo"><a href="img/p61-1600.jpg" aria-label="음식물 쓰레기통 옆 다회용기 반납함 사진 크게 보기"><img src="img/p61-800.jpg" width="800" height="450" alt="음식물 쓰레기통 옆 다회용기 반납함" loading="lazy" decoding="async"></a><figcaption><b>9월 만화축제</b>음식물 쓰레기통 옆 다회용기 반납함</figcaption></figure><figure class="photo"><a href="img/p63-1600.jpg" aria-label="음료를 파는 메인 부스의 일회용품 사진 크게 보기"><img src="img/p63-800.jpg" width="600" height="800" alt="음료를 파는 메인 부스의 일회용품" loading="lazy" decoding="async" style="object-position:50% 62%"></a><figcaption><b>9월 만화축제</b>음료를 파는 메인 부스의 일회용품</figcaption></figure><figure class="photo"><a href="img/p82-1600.jpg" aria-label="일회용품을 쓴 부천CGV 매점 사진 크게 보기"><img src="img/p82-800.jpg" width="450" height="800" alt="일회용품을 쓴 부천CGV 매점" loading="lazy" decoding="async"></a><figcaption><b>10월 애니메이션페스티벌</b>일회용품을 쓴 부천CGV 매점</figcaption></figure><figure class="photo"><a href="img/p85-1600.jpg" aria-label="종이컵을 놓아 둔 정수기 사진 크게 보기"><img src="img/p85-800.jpg" width="600" height="800" alt="종이컵을 놓아 둔 정수기" loading="lazy" decoding="async" style="object-position:50% 30%"></a><figcaption><b>10월 애니메이션페스티벌</b>종이컵을 놓아 둔 정수기</figcaption></figure></div>
+<p class="photo-credit">사진: 부천시지속가능발전협의회 축제 모니터링단 · 사진을 누르면 크게 볼 수 있습니다. <a href="methods.html#photos">사진 출처 보기</a></p>
+<h3 class="sub-head" id="remaining">일회용품은 실내·상설 매장, 급수대, 반납 동선에 남았습니다</h3>
+<p class="chapter-lead">9월 만화축제에서도 빨대·젓가락·꼬치는 일회용품이었고, 바로 옆 박물관 식당과 카페는 일회용기를 썼습니다. 네 축제의 현장 기록을 장소별로 모으면 일회용품이 남은 자리는 세 곳입니다.</p>
+<div class="remain-group" id="remain-shops">
+<div class="remain-text">
+<h4><span>실내·상설 매장</span>야외 부스를 바꿔도 실내 매장은 그대로였습니다</h4>
+<p>시설이 운영하는 매장은 축제 주최 측이 혼자 바꾸기 어렵습니다.</p>
+<dl class="remain-facts">
+<div><dt>7월 판타스틱영화제</dt><dd>영화관 안에서는 다회용기를 고를 수 없었습니다.</dd></div>
+<div><dt>9월 만화축제</dt><dd>박물관 식당·카페와 주최 측 메인 음료 부스는 일회용기를 썼고, 박물관 안 음료 보관대에는 다회용 컵과 일회용 플라스틱 컵이 함께 놓여 있었습니다.</dd></div>
+<div><dt>10월 애니메이션페스티벌</dt><dd>축제가 운영한 먹거리 부스가 없었고, CGV 매점과 박물관 카페는 일회용기를 썼습니다. 정수기에는 종이컵이 놓여 있었습니다.</dd></div>
+</dl>
+<a class="to-proposal" href="#agree-shops">→ 제안 02</a>
+</div>
+<div class="photo-grid cols-2"><figure class="photo"><a href="img/p62-1600.jpg" aria-label="다회용 컵과 일회용 컵이 섞인 음료 보관대 사진 크게 보기"><img src="img/p62-800.jpg" width="600" height="800" alt="다회용 컵과 일회용 컵이 섞인 음료 보관대" loading="lazy" decoding="async"></a><figcaption><b>9월 만화축제</b>다회용 컵과 일회용 컵이 섞인 음료 보관대</figcaption></figure><figure class="photo"><a href="img/p83-1600.jpg" aria-label="일회용품이 많이 놓인 만화박물관 음료 보관대 사진 크게 보기"><img src="img/p83-800.jpg" width="450" height="800" alt="일회용품이 많이 놓인 만화박물관 음료 보관대" loading="lazy" decoding="async" style="object-position:50% 40%"></a><figcaption><b>10월 애니메이션페스티벌</b>일회용품이 많이 놓인 만화박물관 음료 보관대</figcaption></figure></div>
+</div>
+<div class="remain-group" id="remain-water">
+<div class="remain-text">
+<h4><span>급수대</span>참가자 7천여 명이 지나는 급수지 주변에 종이컵이 흩어졌습니다</h4>
+<dl class="remain-facts">
+<div><dt>3월 로드레이스</dt><dd>급수지 주변 도로에 종이컵이 흩어졌고, 수거한 쓰레기에는 종이컵과 플라스틱이 섞여 있었습니다.</dd></div>
+<div><dt>9월 만화축제</dt><dd>푸드트럭존 근처에는 음수대가 없었습니다.</dd></div>
+</dl>
+<a class="to-proposal" href="#agree-shops">→ 제안 02</a><a class="to-proposal" href="#next-pilot">→ 제안 03</a>
+</div>
+<div class="photo-grid cols-3"><figure class="photo"><a href="img/p18-1600.jpg" aria-label="페트병과 종이컵이 섞인 채 놓인 2급수지 분리수거함 사진 크게 보기"><img src="img/p18-800.jpg" width="800" height="600" alt="페트병과 종이컵이 섞인 채 놓인 2급수지 분리수거함" loading="lazy" decoding="async"></a><figcaption><b>3월 로드레이스</b>페트병과 종이컵이 섞인 채 놓인 2급수지 분리수거함</figcaption></figure><figure class="photo"><a href="img/p16-1600.jpg" aria-label="플라스틱과 종이컵을 나누지 않고 한꺼번에 모은 1급수지 쓰레기 사진 크게 보기"><img src="img/p16-800.jpg" width="800" height="600" alt="플라스틱과 종이컵을 나누지 않고 한꺼번에 모은 1급수지 쓰레기" loading="lazy" decoding="async"></a><figcaption><b>3월 로드레이스</b>플라스틱과 종이컵을 나누지 않고 한꺼번에 모은 1급수지 쓰레기</figcaption></figure><figure class="photo"><a href="img/p15-1600.jpg" aria-label="급수지 탁자 주변에 버려진 종이컵 사진 크게 보기"><img src="img/p15-800.jpg" width="600" height="800" alt="급수지 탁자 주변에 버려진 종이컵" loading="lazy" decoding="async"></a><figcaption><b>3월 로드레이스</b>급수지 탁자 주변에 버려진 종이컵</figcaption></figure></div>
+</div>
+<div class="remain-group" id="remain-return">
+<div class="remain-text">
+<h4><span>반납·분리배출 동선</span>다회용기가 있어도 돌려놓을 곳과 안내가 없으면 쓰레기가 됩니다</h4>
+<dl class="remain-facts">
+<div><dt>7월 판타스틱영화제</dt><dd>일부 부스가 다회용 컵을 나눠 줬지만 일반 쓰레기로 버려지는 경우가 많았고, 다회용기를 쓴 부스가 오히려 분리배출을 가장 지키지 못했습니다.</dd></div>
+<div><dt>9월 만화축제</dt><dd>푸드트럭존에서 받은 다회용기를 들고 박물관 쪽으로 간 시민이 일반 쓰레기통에 버리는 일이 종종 있었습니다.</dd></div>
+<div><dt>3월 로드레이스</dt><dd>면담한 일부 봉사자는 분리배출 교육을 받지 못했다고 했습니다.</dd></div>
+</dl>
+<a class="to-proposal" href="#agree-shops">→ 제안 02</a>
+</div>
+<div class="photo-grid cols-3"><figure class="photo"><a href="img/p37-1600.jpg" aria-label="치우지 않고 쌓아 둔 일회용품 사진 크게 보기"><img src="img/p37-800.jpg" width="800" height="600" alt="치우지 않고 쌓아 둔 일회용품" loading="lazy" decoding="async"></a><figcaption><b>7월 판타스틱영화제</b>치우지 않고 쌓아 둔 일회용품</figcaption></figure><figure class="photo"><a href="img/p65-1600.jpg" aria-label="만화박물관 근처에 쌓인 쓰레기 사진 크게 보기"><img src="img/p65-800.jpg" width="800" height="600" alt="만화박물관 근처에 쌓인 쓰레기" loading="lazy" decoding="async"></a><figcaption><b>9월 만화축제</b>만화박물관 근처에 쌓인 쓰레기</figcaption></figure><figure class="photo"><a href="img/p20-1600.jpg" aria-label="분리수거가 안 된 채 쌓인 중앙공원 근처 쓰레기 사진 크게 보기"><img src="img/p20-800.jpg" width="800" height="600" alt="분리수거가 안 된 채 쌓인 중앙공원 근처 쓰레기" loading="lazy" decoding="async"></a><figcaption><b>3월 로드레이스</b>분리수거가 안 된 채 쌓인 중앙공원 근처 쓰레기</figcaption></figure></div>
+</div>
+<div class="remain-group" id="remain-guide">
+<div class="remain-text">
+<h4><span>안내와 이동</span>외국어 안내와 이동 여건은 축제마다 평가가 갈렸습니다</h4>
+<dl class="remain-facts">
+<div><dt>외국어 안내</dt><dd>외국어 안내가 없다는 평가가 7월 31건 중 11건, 9월 답한 11건 중 5건이었습니다. 10월은 답한 10건 모두 ‘있음’이었습니다.</dd></div>
+<div><dt>이동 편의성</dt><dd>‘양호’ 이상 평가가 7월 31건 중 25건, 9월 17건 중 7건, 10월 11건 중 5건이었습니다.</dd></div>
+<div><dt>9월 설문</dt><dd>4·5점을 준 비율이 다회용기 사용(83.5%)보다 언어·문화 장벽 없이 참여(68.3%), 이동약자 시설·안내(65.2%)에서 낮았습니다.</dd></div>
+</dl>
+<a class="to-proposal" href="#next-pilot">→ 제안 03</a>
+</div>
+<div class="photo-grid cols-2"><figure class="photo"><a href="img/p71-1600.jpg" aria-label="한국어 말고는 안내가 없는 매표소 사진 크게 보기"><img src="img/p71-800.jpg" width="600" height="800" alt="한국어 말고는 안내가 없는 매표소" loading="lazy" decoding="async"></a><figcaption><b>9월 만화축제</b>한국어 말고는 안내가 없는 매표소</figcaption></figure><figure class="photo"><a href="img/p68-1600.jpg" aria-label="휠체어·노약자가 지나기 어려운 경사로와 도로 사진 크게 보기"><img src="img/p68-800.jpg" width="800" height="600" alt="휠체어·노약자가 지나기 어려운 경사로와 도로" loading="lazy" decoding="async"></a><figcaption><b>9월 만화축제</b>휠체어·노약자가 지나기 어려운 경사로와 도로</figcaption></figure></div>
+</div>
+<aside class="remain-products" aria-labelledby="products-title">
+<div class="remain-text">
+<h4 id="products-title">친환경·지역 제품은 세 축제 모두 찾기 어려웠습니다</h4>
+<p>모니터링단이 친환경·지역 제품을 ‘양호’ 이상으로 본 평가는 7월 31건 중 2건, 9월 17건 중 4건, 10월 11건 중 1건이었습니다. 지역 업체 참여는 세 축제 모두 절반 넘게 ‘양호’ 이상이었습니다.</p>
+<a class="evidence-link" href="#comparison">현장 지표 20개 보기 ↓</a>
+</div>
+<div class="photo-grid cols-2"><figure class="photo"><a href="img/p48-1600.jpg" aria-label="산제로 상점과 공정무역 카페 부스 사진 크게 보기"><img src="img/p48-800.jpg" width="800" height="600" alt="산제로 상점과 공정무역 카페 부스" loading="lazy" decoding="async"></a><figcaption><b>7월 판타스틱영화제</b>산제로 상점과 공정무역 카페 부스</figcaption></figure><figure class="photo"><a href="img/p47-1600.jpg" aria-label="지역화폐 대신 내건 가격 할인 행사 사진 크게 보기"><img src="img/p47-800.jpg" width="800" height="600" alt="지역화폐 대신 내건 가격 할인 행사" loading="lazy" decoding="async" style="object-position:50% 20%"></a><figcaption><b>7월 판타스틱영화제</b>지역화폐 대신 내건 가격 할인 행사</figcaption></figure></div>
+</aside>
+<p class="source">출처: 결과보고서, 7·9·10월 현장 평가 59건과 현장 기록, 9월 현장 설문</p>
+</div>
+</section>
+<!-- 4. 왜: 부천시 계획 -->
+<section aria-labelledby="plan-title" class="chapter plan" id="plan">
+<div class="wrap">
+<p class="section-name">왜 이런 제안을 했나 ② 부천시 계획</p>
+<h2 class="chapter-title narrow" id="plan-title">부천시는 다회용기 의무 시행 행사 수를 지표로 정했지만, 계획에 담긴 수단은 사용 권장과 부록의 추가사업 제안에 그칩니다</h2>
+<p class="chapter-lead">부천시 지속가능발전 전략은 축제 다회용기를 지표와 단위사업으로 정했고, 탄소중립 계획의 부록은 다회용기를 빌려주고 거둬 씻어 다시 쓰는 체계를 제안했습니다. 9월 만화축제가 운영한 방식과 같은 구조입니다.</p>
+<ol class="plan-sources">
+<li>
+<p class="plan-kicker">지속가능발전 기본전략 및 추진계획 · 세부목표 12-3(43쪽), 단위사업 12-3-①(209~210쪽)</p>
+<h3>지속가능발전 전략은 다회용기 의무 시행 행사를 지표로 정하고, 다회용기 사용을 권장하는 단위사업을 두었습니다</h3>
+<p>부천시 『지속가능발전 기본전략 및 추진계획』은 세부목표 12-3의 지표로 ‘지역축제 중 다회용기 의무 시행 행사 수’를 정하고, 2025년 1회, 2030년 3회, 2035년 5회, 2040년 전체 행사를 목표로 삼았습니다.</p>
+<p>단위사업 「문화행사에서 다회용기 사용 촉진」(2025~2029년, 자원순환과 총괄)은 축제와 문화행사에 다회용기 사용을 권장하고, 관내 렌탈·세척 사회적기업을 발굴하며, 행사계획에 다회용기를 쓰면 평가 가점을 주도록 했습니다. 성과지표는 ‘다회용기 사용의무 행사 수’이고, 탄소중립녹색성장 기본계획과 병행하는 사업입니다.</p>
+</li>
+<li>
+<p class="plan-kicker">탄소중립 녹색성장 기본계획 · 부록 373쪽</p>
+<h3>위원회 심의에서 시는 축제 다회용기를 추가사업 목록에 넣겠다고 답했습니다</h3>
+<p>『제1차 부천시 탄소중립 녹색성장 기본계획(2025~2034)』 심의 의견에 대한 조치사항입니다. 시는 지역 축제·행사에서 일회용품 사용을 줄이고 다회용기 사용을 활성화할 수 있도록 “추가사업 제안 목록에 반영하겠음”이라고 답했습니다.</p>
+</li>
+<li>
+<p class="plan-kicker">같은 계획 · 부록 381~383쪽 「기본계획 외 추가사업 제안 및 조치사항」</p>
+<h3>추가사업 ‘축제 행사 다회용기 재사용 촉진 지원’은 수거·세척·재공급 체계를 제안했습니다</h3>
+<ul>
+<li>1,000명 이상 행사에 폐기물 감량계획 세우기(조례 개정)</li>
+<li>소규모 축제는 지역자활센터 등과 연계해 다회용기를 거둬 씻어 다시 공급하는 관리체계 만들기</li>
+<li>국비·도비와 연계하기</li>
+</ul>
+<blockquote>“소규모 축제 시 부천지역자활센터 등 사회적협동조합과 연계를 통해 다회용기가 위생적으로 수거·세척·재공급 될 수 있는 관리체계 구축 필요”<cite>383쪽</cite></blockquote>
+</li>
+</ol>
+<div class="plan-reading">
+<h3>9월 만화축제는 이 제안을 축제 한 곳에서 실제로 운영한 사례입니다</h3>
+<p>협의회는 다회용기 세척 브랜드 라라워시에서 그릇과 컵을 빌리고 반납 부스를 운영했으며, 행사장에 남은 용기는 라라워시가 거둬 갔습니다. 라라워시는 경기광역자활센터가 만든 브랜드로 지역자활센터가 지점을 운영합니다. 383쪽이 적은 ‘지역자활센터 등과 연계한 수거·세척·재공급’과 같은 구조입니다.</p>
+<p>그러나 지속가능발전 전략의 단위사업은 다회용기 사용을 권장하는 방식인데, 지표는 다회용기를 의무로 쓴 행사 수를 셉니다. 탄소중립 기본계획에서도 축제 다회용기는 본문의 폐기물 부문 실천사업 14개(208쪽 표 6-6)에는 없고 부록의 추가 제안에만 있습니다. <a href="#plan-reuse">2027년 제안 01</a>처럼 다회용기 사용을 축제 운영계획의 조건으로 정해야 시의 지표에도 잡힙니다.</p>
+<p class="note">시가 2025년 목표를 달성했는지, 383쪽 추가사업을 추진하고 있는지는 확인하지 않았습니다. 9월 만화축제에 용기를 공급한 라라워시 지점이 어느 지역자활센터인지도 확인하지 않았습니다.</p>
+</div>
+<p class="source">자료: 부천시 『지속가능발전 기본전략 및 추진계획』 세부목표 12-3(43쪽), 단위사업 12-3-①(209~210쪽) · 『제1차 부천시 탄소중립 녹색성장 기본계획(2025~2034)』 최종보고서 본문 208쪽, 부록 373·381~383쪽 · <a href="methods.html#city-plan">계획별 위치와 확인 범위 보기</a></p>
+<section class="policy-directory" id="policy-topics" aria-labelledby="policy-lead-title">
+<h3 id="policy-lead-title">축제 자료와 함께 읽을 부천시 정책 지표 7개</h3>
+<p class="directory-intro">각 지표에서 시의 집계 기준과 축제 현장 자료를 함께 볼 수 있습니다.</p>
+<ul class="goals-list"><li class="goal-row"><div><h4><span>목표 12</span> 지속가능한 소비와 생산</h4><ul class="indicator-links"><li><a href="methods.html#city-reuse">지역축제 중 다회용기 의무 시행 행사 수</a></li><li><a href="methods.html#city-waste">생활폐기물 발생량</a></li><li><a href="methods.html#city-local">지역화폐(부천페이) 발행액</a></li><li><a href="methods.html#city-products">공정무역 제품 판매처의 개수</a></li></ul></div></li><li class="goal-row"><div><h4><span>목표 10</span> 차별 없는 도시</h4><ul class="indicator-links"><li><a href="methods.html#city-access">장애인 편의시설 협의 건수</a></li></ul></div></li><li class="goal-row"><div><h4><span>목표 11</span> 안전한 문화도시</h4><ul class="indicator-links"><li><a href="methods.html#city-safety">지역안전지수</a></li></ul></div></li><li class="goal-row"><div><h4><span>목표 13</span> 기후위기 대응</h4><ul class="indicator-links"><li><a href="methods.html#city-climate">온실가스 배출량</a></li></ul></div></li></ul></section>
+</div>
+</section>
+<!-- 5. 9월 효과 -->
+<section aria-labelledby="reuse-title" class="chapter reuse alt" id="reusable">
+<div class="wrap">
+<p class="section-name">9월 다회용기의 효과</p>
+<h2 class="chapter-title narrow" id="reuse-title">9월 만화축제는 푸드트럭에 다회용기 14,600개를 제공해 대부분 회수했고, 설문 참여자 83%가 다음에도 이용하겠다고 답했습니다</h2>
+<p class="chapter-lead">7월 판타스틱영화제에서도 일부 부스가 다회용 컵을 썼지만, 일반 쓰레기로 버려지는 경우가 많았습니다. 9월에는 다회용기를 빌려 오고, 푸드트럭에 내주고, 돌려받고, 거둬 가는 일을 맡을 곳을 각각 정해 푸드트럭존 전체에서 운영했습니다.</p>
+<ul class="effect-cards">
+<li><p class="effect-num">14,600<span>개</span></p><h3>일회용기 대신 다회용기를 썼습니다</h3><p>9월 18~20일 푸드트럭존의 모든 푸드트럭이 다회용 그릇 9,700개, 컵 4,600개, 접시 300개에 음식과 음료를 담았습니다.</p><a href="#fig4-supply">품목별 장부 보기</a></li>
+<li><p class="effect-num">99.4<span>%</span></p><h3>빌려준 그릇의 99.4%, 컵의 94.8%를 회수했습니다</h3><p>업체가 분실로 청구한 그릇 58개, 컵 241개, 컵 뚜껑 427개를 뺀 나머지는 모두 회수했습니다.</p><a href="methods.html#data-supply">공급·분실 장부 출처</a></li>
+<li><p class="effect-num">83.1<span>%</span></p><h3>시민 대부분이 다음에도 쓰겠다고 했습니다</h3><p>설문 795건 중 661건이 다음에도 다회용기를 이용하고 싶다고 답했습니다(4·5점). 결과보고서는 서술형 답변에도 깔끔하고 편리했다는 평가가 많았다고 적었습니다.</p><a href="#survey-title">설문 결과 보기</a></li>
+<li><p class="effect-num">약 0.22<span>t CO₂e</span></p><h3>온실가스를 줄였을 것으로 추정됩니다</h3><p>그릇과 컵이 일회용기를 한 번씩 대신했다면 그릇 약 180kg, 컵 39.1kg입니다. 연구 조건을 적용한 추정이며 감축 실적이 아닙니다.</p><a href="#sept-bowls">계산 근거 보기</a></li>
+</ul>
+<h3 class="sub-head">어떻게 운영했나</h3>
+<dl class="resource-steps">
+<div>
+<dt>대여와 반납</dt>
+<dd>부천시지속가능발전협의회는 다회용기 대여·세척 업체 라라워시에서 다회용 그릇·컵·접시를 빌려 9월 18일부터 20일까지 푸드트럭존의 모든 푸드트럭에 제공했습니다. 반납 부스는 협의회가 운영했고, 행사장에 남은 용기는 라라워시가 거둬 갔습니다. 회수는 협의회가 현장에서 확인했습니다. 라라워시는 경기광역자활센터가 2021년 만든 다회용기 세척 브랜드로, 지역자활센터가 지점을 운영합니다.</dd>
+</div>
+<div>
+<dt>푸드트럭에서 바뀐 점</dt>
+<dd>음식과 음료를 다회용 그릇과 컵에 담았습니다. 빨대·젓가락·꼬치는 일회용품을 썼습니다.</dd>
+</div>
+<div>
+<dt>실내에 남은 과제</dt>
+<dd>박물관 식당과 카페에서는 일회용기를 썼습니다. 다음 축제에서는 실내 매장도 대여와 반납에 참여할 수 있도록 시설 운영자와 미리 협의할 필요가 있습니다.</dd>
+</div>
+</dl><div class="photo-grid cols-3 reuse-photos"><figure class="photo"><a href="img/p60-1600.jpg" aria-label="다회용기에 담아 낸 푸드트럭 음식 사진 크게 보기"><img src="img/p60-800.jpg" width="600" height="800" alt="다회용기에 담아 낸 푸드트럭 음식" loading="lazy" decoding="async" style="object-position:50% 22%"></a><figcaption><b>9월 만화축제</b>다회용기에 담아 낸 푸드트럭 음식</figcaption></figure><figure class="photo"><a href="img/p119-1600.jpg" aria-label="종량제 봉투에 버려진 다회용기를 다시 거두는 모습 사진 크게 보기"><img src="img/p119-800.jpg" width="600" height="800" alt="종량제 봉투에 버려진 다회용기를 다시 거두는 모습" loading="lazy" decoding="async"></a><figcaption><b>9월 만화축제</b>종량제 봉투에 버려진 다회용기를 다시 거두는 모습</figcaption></figure><figure class="photo"><a href="img/p64-1600.jpg" aria-label="다회용기 옆에 버려진 일회용 꼬치와 젓가락 사진 크게 보기"><img src="img/p64-800.jpg" width="600" height="800" alt="다회용기 옆에 버려진 일회용 꼬치와 젓가락" loading="lazy" decoding="async"></a><figcaption><b>9월 만화축제</b>다회용기 옆에 버려진 일회용 꼬치와 젓가락</figcaption></figure></div><figure aria-describedby="fig4-supply-desc" aria-labelledby="fig4-supply-title" class="v4-plot" id="fig4-supply">
+<figcaption>
+<span class="v4-number">그림 2</span>
+<span class="v4-chart-title" id="fig4-supply-title">라라워시에서 빌린 다회용 그릇 9,700개, 컵 4,600개, 접시 300개를 푸드트럭에 제공했습니다</span>
+</figcaption>
+<p class="v4-sr" id="fig4-supply-desc">공급 수량은 그릇 9,700개, 컵 4,600개, 접시 300개이며 업체가 분실로 청구한 수는 그릇 58개, 컵 241개, 컵 뚜껑 427개입니다.</p>
+<table class="v4-qty-table">
+<caption class="v4-sr">품목별 공급 수량 막대 (0에서 시작)</caption>
+<colgroup><col class="col-item"/><col/></colgroup>
+<tbody>
+<tr><th scope="row">그릇</th><td><div class="v4-qty-wrap"><div class="v4-qty-canvas"><span aria-hidden="true" class="v4-qty-bar" style="--share:100%"></span><span class="v4-qty-val">9,700개</span></div></div></td></tr><tr><th scope="row">컵</th><td><div class="v4-qty-wrap"><div class="v4-qty-canvas"><span aria-hidden="true" class="v4-qty-bar" style="--share:47.42268%"></span><span class="v4-qty-val">4,600개</span></div></div></td></tr><tr><th scope="row">접시</th><td><div class="v4-qty-wrap"><div class="v4-qty-canvas"><span aria-hidden="true" class="v4-qty-bar" style="--share:3.092784%"></span><span class="v4-qty-val">300개</span></div></div></td></tr>
+</tbody>
+</table>
+<div class="v4-ledger-wrap">
+<table class="v4-ledger">
+<caption>품목별 공급 수량과 업체가 분실로 청구한 수 (9월 18~20일 공개 공급 장부)</caption>
+<colgroup><col style="width:22%"/><col style="width:30%"/><col style="width:48%"/></colgroup>
+<thead>
+<tr>
+<th scope="col">품목</th>
+<th scope="col">공급 수량</th>
+<th scope="col">업체가 분실로 청구한 수</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">그릇</th><td>9,700개</td><td>58개</td></tr><tr><th scope="row">컵</th><td>4,600개</td><td>241개</td></tr><tr><th scope="row">접시</th><td>300개</td><td class="is-missing">장부에 없음</td></tr><tr><th scope="row">컵 뚜껑</th><td class="is-missing">장부에 없음</td><td class="is-notable">427개</td></tr>
+</tbody>
+</table>
+</div>
+<p class="v4-fig-note">분실 수는 업체가 청구한 수량입니다. 공개 장부에는 품목별 회수 수량, 접시 분실 수량, 컵 뚜껑 공급 수량이 적혀 있지 않습니다.</p>
+<a aria-label="다회용기 공급 장부 자료 보기" class="v4-data-link" href="methods.html#data-supply">자료 보기</a>
+</figure><section aria-labelledby="sept-bowls-title" class="pilot-carbon" id="sept-bowls">
+<p class="section-name">그릇 전환의 탄소 효과 · 조건부 추정</p>
+<h3 id="sept-bowls-title">다회용 그릇에 담은 한 끼가 일회용 종이그릇 하나를 대신했다면</h3>
+<p>유럽 연구의 회수·세척 조건에서는 다회용 그릇에 담은 한 끼가 일회용 코팅 종이그릇보다 온실가스를 약 19g 덜 냈습니다.</p>
+<table class="bowl-scenarios">
+<caption>일회용 종이그릇을 대신한 식사 수에 따른 추정치</caption>
+<thead><tr><th scope="col">가정</th><th scope="col">일회용 종이그릇을 대신한 식사</th><th scope="col">온실가스 감소 추정</th></tr></thead>
+<tbody><tr><th scope="row">공급량 전부</th><td>9,700인분</td><td><strong>약 180kg CO₂e</strong></td></tr>
+<tr><th scope="row">공급량 절반</th><td>4,850인분</td><td>약 90kg CO₂e</td></tr></tbody></table>
+<p>다회용기를 쓰지 않았다면 어떤 일회용기를 썼을지는 기록돼 있지 않아, 일회용 종이그릇을 썼다고 가정했습니다.</p>
+<a class="v4-data-link" href="methods.html#september-bowls">일회용 종이그릇의 규격과 세척 조건, 계산식 보기</a>
+</section><section aria-labelledby="sept-carbon-title" class="pilot-carbon" id="sept-carbon">
+<p class="section-name">컵 전환의 탄소 효과 · 조건부 추정</p>
+<h3 id="sept-carbon-title">컵 4,600개가 일회용 컵을 한 번씩 대신했다면</h3>
+<p>국내 연구(커피전문점·패스트푸드 대상)에서 대여 컵을 회수율 80%로 평균 다섯 번 쓸 때, 음료 한 잔당 온실가스 배출량은 일회용 플라스틱 컵보다 8.50g 적었습니다. 컵 생산과 세척, 운송, 폐기까지 포함한 값입니다.</p>
+<p class="pilot-calc"><strong>39.1<span>kg CO₂e</span></strong><span>컵 4,600개 × 한 잔당 8.50g 차이</span></p>
+<p>만화축제에 공급한 컵 수에 연구 조건을 적용한 추정치입니다. 현장에서 일회용 컵을 대신한 횟수와 대여 컵의 누적 사용 횟수는 장부에 없습니다. <a href="#sept-bowls">그릇은 위의 유럽 연구 조건으로 따로 계산했습니다.</a> 접시는 모양과 재질에 맞는 비교 기준을 확인할 때까지 추정에서 제외합니다.</p>
+<a class="v4-data-link" href="methods.html#september-carbon">컵의 사용 횟수에 따른 계산과 출처 보기</a></section>
+<section aria-labelledby="survey-title" class="survey-block">
+<h3 id="survey-title">설문 참여자 795건 중 661건이 다음에도 다회용기를 이용하고 싶다고 답했습니다</h3>
+<div class="pilot-survey"><p>‘다음에도 이용하고 싶다’ 질문에 <strong>795건 중 661건(83.1%)</strong>이 4·5점을 주었습니다. 같은 점수만 고른 응답을 빼면 571건 중 476건(83.4%)입니다.</p>
+<p class="sample-note">설문은 다회용기 반납 부스 옆에서 받았고, 참여자에게 경품을 제공했습니다.</p>
+<a class="v4-data-link" href="methods.html#survey-intention">다음 이용 의향을 물은 문항 보기</a>
+</div>
+<div class="photo-grid cols-2 survey-photos"><figure class="photo"><a href="img/p75-1600.jpg" aria-label="반납 부스 옆에서 설문을 받는 모습 사진 크게 보기"><img src="img/p75-800.jpg" width="800" height="451" alt="반납 부스 옆에서 설문을 받는 모습" loading="lazy" decoding="async"></a><figcaption><b>9월 만화축제</b>반납 부스 옆에서 설문을 받는 모습</figcaption></figure><figure class="photo"><a href="img/p76-1600.jpg" aria-label="설문 참여자에게 줄 경품을 준비하는 모습 사진 크게 보기"><img src="img/p76-800.jpg" width="800" height="450" alt="설문 참여자에게 줄 경품을 준비하는 모습" loading="lazy" decoding="async"></a><figcaption><b>9월 만화축제</b>설문 참여자에게 줄 경품을 준비하는 모습</figcaption></figure></div>
+<figure aria-describedby="fig5-survey-desc" aria-labelledby="fig5-survey-title" class="v4-plot" id="fig5-survey">
+<figcaption>
+<span class="v4-number">그림 3</span>
+<span class="v4-chart-title" id="fig5-survey-title">같은 점수만 고른 응답을 빼도 다회용기 사용 찬성은 83.9%로 유지됐고, 언어·이동 평가는 낮아졌습니다</span>
+</figcaption><p class="survey-context">‘다회용기를 축제에 사용하는 것’ 질문에는 <strong>795건 중 664건(83.5%)</strong>이 4·5점을 주었습니다.</p>
+<p class="v4-sr" id="fig5-survey-desc">전체 795건과 동일 점수 응답 224건을 제외한 571건 순서로, 다회용기 사용 83.5%와 83.9%, 언어·문화 장벽 없이 참여 68.3%와 62.7%, 이동약자 시설·안내 65.2%와 58.3%입니다.</p>
+<div aria-hidden="true" class="v4-dot-legend">
+<span><i class="v4-dot-sample"></i>전체 795건</span>
+<span><i class="v4-dot-sample is-open"></i>동일 점수 제외 571건</span>
+</div>
+<div aria-hidden="true" class="v4-mobile-scale"><span>0%</span><span>50%</span><span>100%</span></div>
+<table class="v4-survey">
+<caption class="v4-sr">전체 응답과 같은 점수만 고른 응답을 제외한 뒤의 4·5점 선택 비율</caption>
+<thead>
+<tr>
+<th scope="col">응답 범위</th>
+<th scope="col">
+<div class="v4-survey-scale">
+<span aria-hidden="true" class="v4-survey-ticks"><span>0%</span><span>50%</span><span>100%</span></span>
+<span class="v4-survey-pct-hd">비율</span>
+</div>
+</th>
+<th scope="col">건수 / 전체</th>
+</tr>
+</thead>
+<tbody><tr class="v4-question"><th colspan="3" scope="rowgroup">다회용기 사용<span>“다회용기를 축제에 사용하는 것에 대해 어떻게 생각하시나요”</span></th></tr><tr><th scope="row">전체 795건</th><td><div class="v4-dot-cell"><span aria-hidden="true" class="v4-dot" style="--share:83.522013%"><i></i></span><strong>83.5%</strong></div></td><td>664 / 795건</td></tr><tr><th scope="row">동일 점수 제외 571건</th><td><div class="v4-dot-cell"><span aria-hidden="true" class="v4-dot v4-open" style="--share:83.887916%"><i></i></span><strong>83.9%</strong></div></td><td>479 / 571건</td></tr></tbody><tbody><tr class="v4-question"><th colspan="3" scope="rowgroup">언어·문화 장벽 없이 참여<span>“이주민, 다문화 가정, 외국인, 그 외 다양한 문화적 배경을 가진 참여자 등이 소외감이나 언어적 장벽 없이 축제에 참여할 수 있었다고 생각하시나요?”</span></th></tr><tr><th scope="row">전체 795건</th><td><div class="v4-dot-cell"><span aria-hidden="true" class="v4-dot" style="--share:68.301887%"><i></i></span><strong>68.3%</strong></div></td><td>543 / 795건</td></tr><tr><th scope="row">동일 점수 제외 571건</th><td><div class="v4-dot-cell"><span aria-hidden="true" class="v4-dot v4-open" style="--share:62.697023%"><i></i></span><strong>62.7%</strong></div></td><td>358 / 571건</td></tr></tbody><tbody><tr class="v4-question"><th colspan="3" scope="rowgroup">이동약자 시설·안내<span>“장애인, 노약자, 임산부 등 이동 약자들이 축제 공간을 이용하는 데 불편함이 없도록 경사로, 전용 좌석, 안내 등이 잘 제공되었다고 생각하시나요?”</span></th></tr><tr><th scope="row">전체 795건</th><td><div class="v4-dot-cell"><span aria-hidden="true" class="v4-dot" style="--share:65.157233%"><i></i></span><strong>65.2%</strong></div></td><td>518 / 795건</td></tr><tr><th scope="row">동일 점수 제외 571건</th><td><div class="v4-dot-cell"><span aria-hidden="true" class="v4-dot v4-open" style="--share:58.318739%"><i></i></span><strong>58.3%</strong></div></td><td>333 / 571건</td></tr></tbody>
+</table>
+<p class="v4-fig-note">5점 문항 15개에서 모두 같은 점수를 고른 응답 224건을 제외한 571건과 전체 795건을 나란히 비교했습니다.</p>
+<a aria-label="설문 응답 비교 자료 보기" class="v4-data-link" href="methods.html#data-survey">자료 보기</a>
+</figure>
+</section>
+</div>
+</section>
+<!-- 6. 넓히면 -->
+<section aria-labelledby="expand-title" class="chapter expand" id="expand">
+<div class="wrap">
+<p class="section-name">넓히면 · 조건부 추정</p>
+<h2 class="chapter-title narrow" id="expand-title">세 행사의 푸드트럭으로 넓히면 한 해 일회용 그릇 29,100개와 컵 13,800개를 대신해 온실가스를 약 0.67t 줄일 수 있습니다</h2>
+<p class="chapter-lead">9월 만화축제의 하루 평균 공급량을 다른 축제에 적용해 계산했습니다. 실제 감축량이 아니라 조건을 단 추정이며, 2027년에 제공 건수와 회수 수를 세면 확인할 수 있습니다.</p>
+<h3 class="sub-head">네 축제에서 넓힐 곳</h3>
+<table class="expand-table">
+<caption class="v4-sr">네 축제에서 다회용기를 넓힐 곳과 예상 효과</caption>
+<thead><tr><th scope="col">축제</th><th scope="col">넓힐 곳</th><th scope="col">예상 효과</th></tr></thead>
+<tbody>
+<tr><th scope="row">3월 로드레이스</th><td data-label="넓힐 곳">급수대 종이컵을 다회용 컵으로</td><td data-label="예상 효과">참가자 약 7,000명이 1인당 종이컵을 0.5~1개 쓴다면 <strong>3,500~7,000개</strong>를 대신합니다. 해외 경기장 연구를 적용하면 세척 전력에 따라 배출이 줄 수도 늘 수도 있어, 국내 조건으로 다시 계산해야 합니다. <a href="methods.html#road-cups">시나리오 보기</a></td></tr>
+<tr><th scope="row">7월 판타스틱영화제</th><td data-label="넓힐 곳">함께 열린 위조이 치맥축제 푸드트럭, 야외 부스, 영화관 매점</td><td data-label="예상 효과">치맥축제 푸드트럭 이틀은 아래 세 행사 추정에 들어 있습니다. 영화관 매점은 제공 건수 자료가 없어 계산하지 않았습니다.</td></tr>
+<tr><th scope="row">9월 만화축제</th><td data-label="넓힐 곳">푸드트럭에 더해 박물관 식당·카페, 메인 음료 부스</td><td data-label="예상 효과">2026년 푸드트럭 몫(연 약 0.22t)은 아래 세 행사 추정에 들어 있습니다. 실내 매장은 제공 건수 자료가 없어 계산하지 않았습니다.</td></tr>
+<tr><th scope="row">10월 애니메이션페스티벌</th><td data-label="넓힐 곳">CGV 매점, 박물관 카페, 정수기</td><td data-label="예상 효과">축제가 운영한 먹거리 부스가 없어 시설 매장과의 협의가 먼저입니다. 제공 건수 자료가 없어 계산하지 않았습니다.</td></tr>
+</tbody></table>
+<section aria-labelledby="annual-title" class="annual-plan" id="annual-plan">
+<p class="section-name">세 행사로 넓히면 · 조건부 추정</p>
+<h3 id="annual-title">세 행사의 푸드트럭에서 9일간 다회용기를 쓴다면</h3>
+<p>2026년 복사골예술제는 나흘간, 판타스틱영화제와 함께 열린 위조이 치맥축제는 이틀간, 만화축제는 사흘간 열렸습니다. 세 곳 모두 푸드트럭을 운영했습니다. 2027년에도 같은 기간 운영한다고 가정했습니다.</p>
+<table class="bowl-scenarios annual-table">
+<caption>만화축제에서 하루 평균 공급한 양을 기준으로 한 연간 추정</caption>
+<thead><tr><th scope="col">하루 대체 목표</th><th scope="col">대신한 일회용 종이그릇</th><th scope="col">대신한 일회용 플라스틱 컵</th><th scope="col">연간 온실가스 감소</th></tr></thead>
+<tbody>
+<tr><th scope="row">기준의 절반</th><td>14,550개</td><td>6,900개</td><td>약 0.34t CO₂e</td></tr>
+<tr><th scope="row">기준과 같은 양</th><td>29,100개</td><td>13,800개</td><td><strong>약 0.67t CO₂e</strong></td></tr>
+</tbody></table>
+<p><strong>세 행사에서 일회용 종이그릇 29,100개와 일회용 플라스틱 컵 13,800개를 실제로 대신하면, 한 해 약 0.67t CO₂e를 줄일 수 있습니다.</strong> 이 가운데 약 0.22t은 2026년에 이미 다회용기를 쓴 만화축제 몫이고, 새로 넓히는 두 행사 몫은 약 0.45t입니다. 그릇은 유럽 연구의 세척·회수 조건, 컵은 국내 연구의 회수율 80%·평균 5회 사용 조건을 적용한 값입니다.</p>
+<p>이 계산은 같은 음식을 모두 일회용기에 담았을 때와 비교한 값입니다. 부천시가 새로 줄인 양을 확인하려면 이미 다회용기를 쓰던 매장과 새로 전환한 매장의 제공 건수를 따로 세어야 합니다.</p>
+<div class="annual-sources"><a href="methods.html#annual-method">행사별 운영일과 계산식 보기</a></div>
+<h4>부천시가 주최·주관하거나 후원한 주요 행사는 행사명 기준 최소 13건입니다</h4>
+<p>문체부의 2026년 지역축제 개최계획에는 부천 축제가 10건 올라 있고, 체육·시민 행사까지 살펴 13건을 확인했습니다. 만화축제는 시의 역할이 공식 자료로 확인되지 않아 13건에는 넣지 않았습니다. 두 목록에는 같은 행사가 들어 있습니다. 시가 후원한 로드레이스의 급수대와 시가 주최한 다문화축제의 음식 체험 부스도 다음 적용처로 검토할 수 있습니다.</p>
+<div class="annual-sources"><a href="methods.html#city-events">행사별 부천시 역할과 출처 보기</a></div>
+</section>
+<section class="expand-city" aria-labelledby="expand-city-title">
+<h3 id="expand-city-title">부천시 지표와 계획으로 보면</h3>
+<p>부천시 지속가능발전 지표 ‘지역축제 중 다회용기 의무 시행 행사 수’의 2030년 목표는 3회입니다. 세 행사가 운영계획에 다회용기 사용을 조건으로 넣으면 같은 수가 됩니다. 다만 만화축제는 시의 주최·주관이 공식 자료로 확인되지 않아, 시 집계에 들어가는지 확인해야 합니다.</p>
+<p>탄소중립 녹색성장 기본계획 부록은 1,000명 이상 행사에 폐기물 감량계획을 세우도록 제안했습니다. 위의 13건과 함께 적용 대상을 정할 때 기준으로 쓸 수 있습니다. <a href="#plan">부천시 계획 보기 ↑</a> <a href="methods.html#city-reuse">지표 집계 기준 보기</a></p>
+</section>
+</div>
+</section>
+<!-- 7. 네 축제 -->
+<section aria-labelledby="festivals-title" class="chapter alt" id="festivals">
 <div class="wrap">
 <p class="section-name">축제별 현장 결과</p>
-<h2 class="chapter-title" id="festivals-title">네 축제</h2>
+<h2 class="chapter-title narrow" id="festivals-title">네 축제 모두 먹거리 공간에 일회용품이 남았고, 안내와 이동 여건은 축제마다 달랐습니다</h2>
 <nav aria-label="축제별 결과와 제안 바로가기" class="fest-index">
 <a href="#road">3월 로드레이스</a>
 <a href="#film">7월 판타스틱영화제</a>
@@ -1663,6 +2110,7 @@ button { font: inherit; color: inherit; }
 </div>
 </div>
 </div>
+<div class="fest-photos" role="group" aria-label="3월 로드레이스 현장 사진"><p class="fest-photos-title">현장 사진</p><div class="photo-grid"><figure class="photo"><a href="img/p21-1600.jpg" aria-label="대회 준비 전경, 부천시청 잔디광장 사진 크게 보기"><img src="img/p21-800.jpg" width="800" height="450" alt="대회 준비 전경, 부천시청 잔디광장" loading="lazy" decoding="async"></a><figcaption>대회 준비 전경, 부천시청 잔디광장</figcaption></figure><figure class="photo"><a href="img/p19-1600.jpg" aria-label="출발·도착 지점에 쌓인 쓰레기 사진 크게 보기"><img src="img/p19-800.jpg" width="800" height="600" alt="출발·도착 지점에 쌓인 쓰레기" loading="lazy" decoding="async"></a><figcaption>출발·도착 지점에 쌓인 쓰레기</figcaption></figure><figure class="photo"><a href="img/p23-1600.jpg" aria-label="1급수지와 잔디광장 일대를 청소하는 자원봉사자 사진 크게 보기"><img src="img/p23-800.jpg" width="600" height="800" alt="1급수지와 잔디광장 일대를 청소하는 자원봉사자" loading="lazy" decoding="async"></a><figcaption>1급수지와 잔디광장 일대를 청소하는 자원봉사자</figcaption></figure><figure class="photo"><a href="img/p28-1600.jpg" aria-label="부천아트센터 안 쓰레기통 사진 크게 보기"><img src="img/p28-800.jpg" width="600" height="800" alt="부천아트센터 안 쓰레기통" loading="lazy" decoding="async" style="object-position:50% 35%"></a><figcaption>부천아트센터 안 쓰레기통</figcaption></figure><figure class="photo"><a href="img/p106-1600.jpg" aria-label="한 번 쓰고 버리는 현수막 사진 크게 보기"><img src="img/p106-800.jpg" width="800" height="600" alt="한 번 쓰고 버리는 현수막" loading="lazy" decoding="async"></a><figcaption>한 번 쓰고 버리는 현수막</figcaption></figure><figure class="photo"><a href="img/p25-1600.jpg" aria-label="부스 행사 사진 크게 보기"><img src="img/p25-800.jpg" width="600" height="800" alt="부스 행사" loading="lazy" decoding="async"></a><figcaption>부스 행사</figcaption></figure><figure class="photo"><a href="img/p102-1600.jpg" aria-label="축제 모니터링단 사진 크게 보기"><img src="img/p102-800.jpg" width="800" height="600" alt="축제 모니터링단" loading="lazy" decoding="async"></a><figcaption>축제 모니터링단</figcaption></figure><figure class="photo"><a href="img/p105-1600.jpg" aria-label="현장을 기록하는 모니터링단 사진 크게 보기"><img src="img/p105-800.jpg" width="800" height="600" alt="현장을 기록하는 모니터링단" loading="lazy" decoding="async"></a><figcaption>현장을 기록하는 모니터링단</figcaption></figure></div></div>
 </article>
 <!-- 7월 판타스틱영화제 -->
 <article aria-labelledby="film-title" class="fest" id="film">
@@ -1676,12 +2124,12 @@ button { font: inherit; color: inherit; }
 <p class="period">7월 3~11일 현장 방문 · 모니터링단 14명 · 현장 평가 31건</p>
 </div>
 </div>
-<h4 class="finding-title">다회용기 평가는 31건 중 2건만 ‘양호’ 이상이었고, 다회용 컵을 일반 쓰레기로 버린 기록도 있었습니다</h4>
+<h4 class="finding-title">일부 부스가 다회용 컵을 썼지만 일반 쓰레기로 버려졌고, 영화관에서는 다회용기를 고를 수 없었습니다</h4>
 </div>
 <div class="festival-aside">
 <figure aria-describedby="july-detail-desc" aria-labelledby="july-detail-title" class="v4-plot v4-detail-plot" id="july-detail">
 <figcaption>
-<span class="v4-number">그림 1 상세 · 7월</span>
+<span class="v4-number">7월 다회용기 평가</span>
 <span class="v4-chart-title" id="july-detail-title">7월 판타스틱영화제는 31건 중 26건이 ‘열악’ 또는 <span class="nowrap">‘미흡’이었습니다</span></span>
 </figcaption>
 <p class="v4-sr" id="july-detail-desc">7월 판타스틱영화제 현장 평가 31건 중 열악 22건, 미흡 4건, 보통 3건, 양호 2건, 우수 0건이었습니다.</p>
@@ -1691,7 +2139,7 @@ button { font: inherit; color: inherit; }
 <thead><tr><th class="" scope="col"><i aria-hidden="true" class="v4-swatch v4-step1"></i>열악</th><th class="" scope="col"><i aria-hidden="true" class="v4-swatch v4-step2"></i>미흡</th><th class="" scope="col"><i aria-hidden="true" class="v4-swatch v4-step3"></i>보통</th><th class="" scope="col"><i aria-hidden="true" class="v4-swatch v4-step4"></i>양호</th><th class="is-zero" scope="col"><i aria-hidden="true" class="v4-swatch v4-step5"></i>우수</th></tr></thead>
 <tbody><tr><td class=""><b>22</b><span> / 31건</span></td><td class=""><b>4</b><span> / 31건</span></td><td class=""><b>3</b><span> / 31건</span></td><td class=""><b>2</b><span> / 31건</span></td><td class="is-zero"><b>0</b><span> / 31건</span></td></tr></tbody>
 </table>
-<p class="v4-fig-note">낮은 점수 26건에는 평가할 식음 매장이 없던 곳도 섞였을 수 있습니다.</p>
+<p class="v4-fig-note">야외 부스와 영화관을 살핀 평가가 섞여 있고, 낮은 점수 26건에는 평가할 식음 매장이 없던 곳도 섞였을 수 있습니다.</p>
 <a aria-label="7월 판타스틱영화제는 31건 중 26건이 ‘열악’ 또는 ‘미흡’이었습니다 자료 보기" class="v4-data-link" href="methods.html#data-reuse">자료 보기</a>
 </figure>
 </div>
@@ -1699,7 +2147,7 @@ button { font: inherit; color: inherit; }
 <dl class="story-list">
 <div class="story-row">
 <dt>결과</dt>
-<dd>다회용기 도입 수준을 평가한 31건 중 26건이 ‘열악’ 또는 ‘미흡’이었습니다. 다회용 컵이 일반 쓰레기로 버려졌다는 기록도 있습니다.</dd>
+<dd>일부 부스가 다회용 컵을 나눠 줬지만 일반 쓰레기로 버려지는 경우가 많았고, 다회용기를 쓴 부스가 오히려 분리배출을 가장 지키지 못했습니다. 영화관 안에서는 다회용기를 고를 수 없었습니다. 다회용기 도입 수준을 평가한 31건 중 26건이 ‘열악’ 또는 ‘미흡’이었습니다.</dd>
 </div>
 <div class="story-row">
 <dt>해석</dt>
@@ -1722,6 +2170,7 @@ button { font: inherit; color: inherit; }
 </div>
 </div>
 </div>
+<div class="fest-photos" role="group" aria-label="7월 판타스틱영화제 현장 사진"><p class="fest-photos-title">현장 사진</p><div class="photo-grid"><figure class="photo"><a href="img/p38-1600.jpg" aria-label="QR로 보는 전자 리플릿 사진 크게 보기"><img src="img/p38-800.jpg" width="800" height="600" alt="QR로 보는 전자 리플릿" loading="lazy" decoding="async"></a><figcaption>QR로 보는 전자 리플릿</figcaption></figure><figure class="photo"><a href="img/p39-1600.jpg" aria-label="상자로 만든 책상과 휴대폰 받침대 사진 크게 보기"><img src="img/p39-800.jpg" width="600" height="800" alt="상자로 만든 책상과 휴대폰 받침대" loading="lazy" decoding="async"></a><figcaption>상자로 만든 책상과 휴대폰 받침대</figcaption></figure><figure class="photo"><a href="img/p110-1600.jpg" aria-label="종이 분리배출 수거함 사진 크게 보기"><img src="img/p110-800.jpg" width="370" height="800" alt="종이 분리배출 수거함" loading="lazy" decoding="async" style="object-position:50% 30%"></a><figcaption>종이 분리배출 수거함</figcaption></figure><figure class="photo"><a href="img/p111-1600.jpg" aria-label="시각장애인용 점자 안내 사진 크게 보기"><img src="img/p111-800.jpg" width="800" height="600" alt="시각장애인용 점자 안내" loading="lazy" decoding="async"></a><figcaption>시각장애인용 점자 안내</figcaption></figure><figure class="photo"><a href="img/p113-1600.jpg" aria-label="여러 언어로 쓴 안내 자료 사진 크게 보기"><img src="img/p113-800.jpg" width="450" height="800" alt="여러 언어로 쓴 안내 자료" loading="lazy" decoding="async" style="object-position:50% 25%"></a><figcaption>여러 언어로 쓴 안내 자료</figcaption></figure><figure class="photo"><a href="img/p42-1600.jpg" aria-label="고객 응대 노동자 보호 조치 안내 사진 크게 보기"><img src="img/p42-800.jpg" width="800" height="600" alt="고객 응대 노동자 보호 조치 안내" loading="lazy" decoding="async"></a><figcaption>고객 응대 노동자 보호 조치 안내</figcaption></figure><figure class="photo"><a href="img/p49-1600.jpg" aria-label="굿즈를 파는 판타스틱 마켓 사진 크게 보기"><img src="img/p49-800.jpg" width="800" height="600" alt="굿즈를 파는 판타스틱 마켓" loading="lazy" decoding="async"></a><figcaption>굿즈를 파는 판타스틱 마켓</figcaption></figure><figure class="photo"><a href="img/p109-1600.jpg" aria-label="모니터링 활동(7월 8일) 사진 크게 보기"><img src="img/p109-800.jpg" width="800" height="800" alt="모니터링 활동(7월 8일)" loading="lazy" decoding="async"></a><figcaption>모니터링 활동(7월 8일)</figcaption></figure></div></div>
 </article>
 <!-- 9월 만화축제 -->
 <article aria-labelledby="comics-title" class="fest" id="comics">
@@ -1740,8 +2189,8 @@ button { font: inherit; color: inherit; }
 <div class="festival-aside">
 <figure aria-describedby="sep-detail-desc" aria-labelledby="sep-detail-title" class="v4-plot v4-detail-plot" id="sep-detail">
 <figcaption>
-<span class="v4-number">그림 1 상세 · 9월</span>
-<span class="v4-chart-title" id="sep-detail-title">9월 만화축제는 17건 중 15건이 ‘양호’ 또는 <span class="nowrap">‘우수’였습니다</span></span>
+<span class="v4-number">참고 · 9월 다회용기 평가</span>
+<span class="v4-chart-title" id="sep-detail-title">다회용기를 빌려준 협의회의 모니터링단은 17건 중 15건을 ‘양호’ 이상으로 <span class="nowrap">평가했습니다</span></span>
 </figcaption>
 <p class="v4-sr" id="sep-detail-desc">9월 만화축제 현장 평가 17건 중 열악 0건, 미흡 2건, 보통 0건, 양호 6건, 우수 9건이었습니다.</p>
 <div aria-hidden="true" class="v4-stacked"><span class="v4-segment v4-step1" style="--share:0%"></span><span class="v4-segment v4-step2" style="--share:11.764706%"><span>2</span></span><span class="v4-segment v4-step3" style="--share:0%"></span><span class="v4-segment v4-step4" style="--share:35.294118%"><span>6</span></span><span class="v4-segment v4-step5" style="--share:52.941176%"><span>9</span></span></div>
@@ -1750,8 +2199,8 @@ button { font: inherit; color: inherit; }
 <thead><tr><th class="is-zero" scope="col"><i aria-hidden="true" class="v4-swatch v4-step1"></i>열악</th><th class="" scope="col"><i aria-hidden="true" class="v4-swatch v4-step2"></i>미흡</th><th class="is-zero" scope="col"><i aria-hidden="true" class="v4-swatch v4-step3"></i>보통</th><th class="" scope="col"><i aria-hidden="true" class="v4-swatch v4-step4"></i>양호</th><th class="" scope="col"><i aria-hidden="true" class="v4-swatch v4-step5"></i>우수</th></tr></thead>
 <tbody><tr><td class="is-zero"><b>0</b><span> / 17건</span></td><td class=""><b>2</b><span> / 17건</span></td><td class="is-zero"><b>0</b><span> / 17건</span></td><td class=""><b>6</b><span> / 17건</span></td><td class=""><b>9</b><span> / 17건</span></td></tr></tbody>
 </table>
-<p class="v4-fig-note">다회용기 대여를 운영한 협의회의 모니터링단이 평가했습니다. 관찰 장소는 기록에 없어 푸드트럭과 실내 매장을 나눠 셀 수 없습니다.</p>
-<a aria-label="9월 만화축제는 17건 중 15건이 ‘양호’ 또는 ‘우수’였습니다 자료 보기" class="v4-data-link" href="methods.html#data-reuse">자료 보기</a>
+<p class="v4-fig-note">관찰 장소는 기록에 없어 푸드트럭과 실내 매장을 나눠 셀 수 없습니다.</p>
+<a aria-label="9월 만화축제 다회용기 평가 자료 보기" class="v4-data-link" href="methods.html#data-reuse">자료 보기</a>
 </figure>
 </div>
 <div class="festival-body">
@@ -1768,7 +2217,7 @@ button { font: inherit; color: inherit; }
 <dl class="story-list">
 <div class="story-row">
 <dt>결과</dt>
-<dd>박물관 안 음료 보관대에는 다회용 컵과 일회용 플라스틱 컵이 함께 놓여 있었습니다. 축제 전반의 다회용기 사용을 평가한 17건 중 15건이 ‘양호’ 이상이었고, 이 가운데 9건이 ‘우수’였습니다.</dd>
+<dd>푸드트럭존의 모든 푸드트럭에 다회용기 14,600개를 제공했고, 업체가 분실로 청구한 그릇 58개·컵 241개·컵 뚜껑 427개 외에는 모두 회수했습니다(<a href="#reusable">실증 결과 보기</a>). 박물관 식당·카페와 주최 측 메인 음료 부스는 일회용기를 썼고, 박물관 안 음료 보관대에는 다회용 컵과 일회용 플라스틱 컵이 함께 놓여 있었습니다.</dd>
 </div>
 <div class="story-row">
 <dt>해석</dt>
@@ -1788,11 +2237,12 @@ button { font: inherit; color: inherit; }
 </dl>
 <p class="good-note"><strong>잘된 점</strong> <span>가격과 운영의 투명성은 17건 중 16건이 ‘양호’ 이상이었고, 푸드트럭은 원산지를 표시했습니다.</span></p>
 <div class="fest-foot">
-<a class="textlink" href="#reusable">다회용기 공급과 설문 보기 ↓</a>
+<a class="textlink" href="#reusable">다회용기 공급과 설문 보기 ↑</a>
 <p class="source">출처: 현장 평가 17건, 공급 장부, 결과보고서, 운영 매뉴얼 · 축제 개요와 포스터: <a href="methods.html#festival-facts">주최 측 발표·제공</a></p>
 </div>
 </div>
 </div>
+<div class="fest-photos" role="group" aria-label="9월 만화축제 현장 사진"><p class="fest-photos-title">현장 사진</p><div class="photo-grid"><figure class="photo"><a href="img/p66-1600.jpg" aria-label="비교적 이동하기 좋은 만화박물관 경사로 사진 크게 보기"><img src="img/p66-800.jpg" width="800" height="450" alt="비교적 이동하기 좋은 만화박물관 경사로" loading="lazy" decoding="async"></a><figcaption>비교적 이동하기 좋은 만화박물관 경사로</figcaption></figure><figure class="photo"><a href="img/p67-1600.jpg" aria-label="한옥마을 안 경사로 사진 크게 보기"><img src="img/p67-800.jpg" width="800" height="600" alt="한옥마을 안 경사로" loading="lazy" decoding="async"></a><figcaption>한옥마을 안 경사로</figcaption></figure><figure class="photo"><a href="img/p117-1600.jpg" aria-label="축제 현장에 둔 QR 안내판 사진 크게 보기"><img src="img/p117-800.jpg" width="600" height="800" alt="축제 현장에 둔 QR 안내판" loading="lazy" decoding="async" style="object-position:50% 40%"></a><figcaption>축제 현장에 둔 QR 안내판</figcaption></figure><figure class="photo"><a href="img/p69-1600.jpg" aria-label="휠체어·노약자가 지나기 어려운 경사로와 도로 사진 크게 보기"><img src="img/p69-800.jpg" width="600" height="800" alt="휠체어·노약자가 지나기 어려운 경사로와 도로" loading="lazy" decoding="async"></a><figcaption>휠체어·노약자가 지나기 어려운 경사로와 도로</figcaption></figure><figure class="photo"><a href="img/p118-1600.jpg" aria-label="행사장 위치를 알리는 대형 안내도 사진 크게 보기"><img src="img/p118-800.jpg" width="600" height="800" alt="행사장 위치를 알리는 대형 안내도" loading="lazy" decoding="async"></a><figcaption>행사장 위치를 알리는 대형 안내도</figcaption></figure><figure class="photo"><a href="img/p72-1600.jpg" aria-label="한국어로만 안내한 만족도 조사 사진 크게 보기"><img src="img/p72-800.jpg" width="369" height="800" alt="한국어로만 안내한 만족도 조사" loading="lazy" decoding="async" style="object-position:50% 30%"></a><figcaption>한국어로만 안내한 만족도 조사</figcaption></figure><figure class="photo"><a href="img/p116-1600.jpg" aria-label="불법 촬영 방지 캠페인 배너 사진 크게 보기"><img src="img/p116-800.jpg" width="370" height="800" alt="불법 촬영 방지 캠페인 배너" loading="lazy" decoding="async" style="object-position:50% 40%"></a><figcaption>불법 촬영 방지 캠페인 배너</figcaption></figure><figure class="photo"><a href="img/p115-1600.jpg" aria-label="메인 행사장 근처의 분리배출 현장 사진 크게 보기"><img src="img/p115-800.jpg" width="800" height="600" alt="메인 행사장 근처의 분리배출 현장" loading="lazy" decoding="async"></a><figcaption>메인 행사장 근처의 분리배출 현장</figcaption></figure></div></div>
 </article>
 <!-- 10월 애니메이션페스티벌 -->
 <article aria-labelledby="animation-title" class="fest" id="animation">
@@ -1811,7 +2261,7 @@ button { font: inherit; color: inherit; }
 <div class="festival-aside">
 <figure aria-describedby="oct-detail-desc" aria-labelledby="oct-detail-title" class="v4-plot v4-detail-plot" id="oct-detail">
 <figcaption>
-<span class="v4-number">그림 1 상세 · 10월</span>
+<span class="v4-number">10월 다회용기 평가</span>
 <span class="v4-chart-title" id="oct-detail-title">10월 애니메이션페스티벌은 11건 모두 ‘열악’ 또는 <span class="nowrap">‘미흡’이었습니다</span></span>
 </figcaption>
 <p class="v4-sr" id="oct-detail-desc">10월 애니메이션페스티벌 현장 평가 11건 중 열악 7건, 미흡 4건, 보통 0건, 양호 0건, 우수 0건이었습니다.</p>
@@ -1853,47 +2303,25 @@ button { font: inherit; color: inherit; }
 </div>
 </div>
 </div>
+<div class="fest-photos" role="group" aria-label="10월 애니메이션페스티벌 현장 사진"><p class="fest-photos-title">현장 사진</p><div class="photo-grid"><figure class="photo"><a href="img/p120-1600.jpg" aria-label="애니메이션페스티벌 개막식(10월 23일) 사진 크게 보기"><img src="img/p120-800.jpg" width="600" height="800" alt="애니메이션페스티벌 개막식(10월 23일)" loading="lazy" decoding="async"></a><figcaption>애니메이션페스티벌 개막식(10월 23일)</figcaption></figure><figure class="photo"><a href="img/p84-1600.jpg" aria-label="QR 모바일 티켓 안내 사진 크게 보기"><img src="img/p84-800.jpg" width="800" height="450" alt="QR 모바일 티켓 안내" loading="lazy" decoding="async"></a><figcaption>QR 모바일 티켓 안내</figcaption></figure><figure class="photo"><a href="img/p88-1600.jpg" aria-label="QR로 여는 접근성 자막 사진 크게 보기"><img src="img/p88-800.jpg" width="787" height="771" alt="QR로 여는 접근성 자막" loading="lazy" decoding="async"></a><figcaption>QR로 여는 접근성 자막</figcaption></figure><figure class="photo"><a href="img/p89-1600.jpg" aria-label="한국어와 영어를 함께 적은 상영 일정표 사진 크게 보기"><img src="img/p89-800.jpg" width="800" height="600" alt="한국어와 영어를 함께 적은 상영 일정표" loading="lazy" decoding="async"></a><figcaption>한국어와 영어를 함께 적은 상영 일정표</figcaption></figure><figure class="photo"><a href="img/p86-1600.jpg" aria-label="현장에 대기 중인 구급차 사진 크게 보기"><img src="img/p86-800.jpg" width="600" height="800" alt="현장에 대기 중인 구급차" loading="lazy" decoding="async"></a><figcaption>현장에 대기 중인 구급차</figcaption></figure><figure class="photo"><a href="img/p91-1600.jpg" aria-label="참가자에게 나눠 준 간식 사진 크게 보기"><img src="img/p91-800.jpg" width="800" height="450" alt="참가자에게 나눠 준 간식" loading="lazy" decoding="async"></a><figcaption>참가자에게 나눠 준 간식</figcaption></figure><figure class="photo"><a href="img/p94-1600.jpg" aria-label="같은 기간 열린 2026 전통락부천 사진 크게 보기"><img src="img/p94-800.jpg" width="800" height="450" alt="같은 기간 열린 2026 전통락부천" loading="lazy" decoding="async"></a><figcaption>같은 기간 열린 2026 전통락부천</figcaption></figure><figure class="photo"><a href="img/p95-1600.jpg" aria-label="부천중앙공원에서 열린 자전거대축제 사진 크게 보기"><img src="img/p95-800.jpg" width="800" height="444" alt="부천중앙공원에서 열린 자전거대축제" loading="lazy" decoding="async"></a><figcaption>부천중앙공원에서 열린 자전거대축제</figcaption></figure></div></div>
 </article>
 </div>
 </section>
-<!-- 3. 함께 보면 -->
+<!-- 8. 현장 지표 -->
 <section aria-labelledby="comparison-title" class="chapter comparison" id="comparison">
 <div class="wrap">
-<p class="section-name">함께 보면</p>
-<h2 class="chapter-title narrow" id="comparison-title">친환경·지역 제품은 세 축제 모두 드물었고, 다회용기와 일회용품 줄이기는 9월만 달랐습니다</h2>
+<p class="section-name">현장 지표로 보면</p>
+<h2 class="chapter-title narrow" id="comparison-title">현장 지표 20개로 보면 친환경·지역 제품은 세 축제 모두 드물었고, 이동 편의성은 축제마다 갈렸습니다</h2>
 <section id="field-highlights" aria-labelledby="field-summary-title" class="field-summary">
-<h3 id="field-summary-title">지역 업체 참여는 세 축제 모두 절반 넘게 ‘양호’ 이상이었고, 일회용품 줄이기는 9월을 빼면 드물었습니다</h3>
+<h3 id="field-summary-title">지역 업체 참여는 세 축제 모두 절반 넘게 ‘양호’ 이상이었고, 친환경·지역 제품은 59건 중 7건만 ‘양호’ 이상이었습니다</h3>
 <p class="field-howto">7월·9월·10월 현장 평가의 ‘양호’ 이상 건수입니다. 괄호 안은 축제별 건수이고, 3월 로드레이스는 항목별 점수가 없어 빠졌습니다.</p>
 <div class="field-columns"><section class="field-column"><h4>경제 <span>현장 지표 3개</span></h4><dl><div><dt>지역 업체 참여</dt><dd><strong>36건</strong> / 59건 <small class="by-fest">(7월 17 · 9월 13 · 10월 6)</small></dd></div><div><dt>친환경·지역 제품</dt><dd><strong>7건</strong> / 59건 <small class="by-fest">(7월 2 · 9월 4 · 10월 1)</small></dd></div></dl><a href="methods.html#field-economic">경제 3개 항목 모두 보기</a></section><section class="field-column"><h4>사회 <span>현장 지표 8개</span></h4><dl><div><dt>이동 편의성</dt><dd><strong>37건</strong> / 59건 <small class="by-fest">(7월 25 · 9월 7 · 10월 5)</small></dd></div><div><dt>지역 주민 참여</dt><dd><strong>27건</strong> / 58건 <small class="by-fest">(7월 11 · 9월 11 · 10월 5)</small></dd></div></dl><a href="methods.html#field-social">사회 8개 항목 모두 보기</a></section><section class="field-column"><h4>환경 <span>현장 지표 9개</span></h4><dl><div><dt>분리배출</dt><dd><strong>30건</strong> / 59건 <small class="by-fest">(7월 13 · 9월 10 · 10월 7)</small></dd></div><div><dt>일회용품 줄이기</dt><dd><strong>15건</strong> / 59건 <small class="by-fest">(7월 1 · 9월 12 · 10월 2)</small></dd></div></dl><a href="methods.html#field-environment">환경 9개 항목 모두 보기</a></section></div>
-<p class="field-caution">친환경·지역 제품, 일회용품 줄이기, 지역 업체 참여의 낮은 점수에는 평가할 매장이나 제품이 없던 곳도 섞였을 수 있습니다.</p>
+<p class="field-caution">친환경·지역 제품, 일회용품 줄이기, 지역 업체 참여의 낮은 점수에는 평가할 매장이나 제품이 없던 곳도 섞였을 수 있습니다. 일회용품 줄이기와 다회용기는 축제끼리 견주지 않았습니다. 9월에는 협의회가 다회용기를 빌려주고 같은 협의회의 모니터링단이 평가했습니다.</p>
 <a class="evidence-link" href="#fig2">세 축제의 공통 질문 9개와 축제별 건수 보기</a></section>
-<figure aria-describedby="fig1-desc" aria-labelledby="fig1-title" class="v4-plot" id="fig1">
+<figure aria-describedby="fig2-desc" aria-labelledby="fig2-title" class="v4-plot" id="fig2">
 <figcaption>
-<span class="v4-number">그림 1</span>
-<span class="v4-chart-title" id="fig1-title">다회용기 평가는 9월 만화축제만 ‘양호’ 이상이 대부분이었고, 7월·10월은 2건 이하였습니다</span>
-</figcaption>
-<p class="v4-sr" id="fig1-desc">다회용기를 ‘양호’ 이상으로 본 평가는 7월 판타스틱영화제 31건 중 2건, 9월 만화축제 17건 중 15건, 10월 애니메이션페스티벌 11건 중 0건이었습니다.</p>
-<table class="v4-prop-table">
-<caption class="v4-sr">다회용기를 ‘양호’ 이상으로 본 평가 건수와 답한 전체 건수</caption>
-<thead>
-<tr>
-<th class="col-name" scope="col">축제</th>
-<th scope="col">
-<span class="v4-sr">양호 이상 비중</span>
-</th>
-<th class="col-val" scope="col">양호 이상 / 전체</th>
-</tr>
-</thead>
-<tbody>
-<tr><th class="col-name" scope="row">7월 판타스틱영화제</th><td><span aria-hidden="true" class="v4-bar-track"><i class="v4-bar-fill" style="--share:6.451613%"></i></span></td><td class="col-val"><b>2건</b> <span>/ 31건</span></td></tr><tr class="is-highlight"><th class="col-name" scope="row">9월 만화축제</th><td><span aria-hidden="true" class="v4-bar-track"><i class="v4-bar-fill" style="--share:88.235294%"></i></span></td><td class="col-val"><b>15건</b> <span>/ 17건</span></td></tr><tr><th class="col-name" scope="row">10월 애니메이션페스티벌</th><td><span aria-hidden="true" class="v4-bar-track"><i class="v4-bar-fill" style="--share:0%"></i></span></td><td class="col-val"><b>0건</b> <span>/ 11건</span></td></tr>
-</tbody>
-</table>
-<p class="v4-fig-note">9월 평가 17건은 푸드트럭과 실내 매장으로 나눠 셀 수 없습니다.</p>
-<a aria-label="다회용기 평가 축제별 비교 자료 보기" class="v4-data-link" href="methods.html#data-reuse">자료 보기</a>
-</figure><figure aria-describedby="fig2-desc" aria-labelledby="fig2-title" class="v4-plot" id="fig2">
-<figcaption>
-<span class="v4-number">그림 2</span>
-<span class="v4-chart-title" id="fig2-title">친환경·지역 제품은 세 축제 모두 낮았고, 다회용기와 이동 편의성은 축제마다 갈렸습니다</span>
+<span class="v4-number">그림 4</span>
+<span class="v4-chart-title" id="fig2-title">친환경·지역 제품은 세 축제 모두 낮았고, 이동 편의성은 축제마다 갈렸습니다</span>
 </figcaption>
 <p class="v4-sr" id="fig2-desc">친환경·지역 제품에 ‘양호’ 이상을 준 평가는 7월 판타스틱영화제 31건 중 2건, 9월 만화축제 17건 중 4건, 10월 애니메이션페스티벌 11건 중 1건이었습니다.</p>
 <div aria-label="축제별 열 강조 선택" class="matrix-controls" hidden="" id="matrix-controls" role="group">
@@ -1915,15 +2343,15 @@ button { font: inherit; color: inherit; }
 <tr class="is-key-row"><th scope="row"><span class="domain-tag">경제</span>친환경·지역 제품</th><td><span class="v4-matrix-value"><b>2</b> <span>/ 31</span></span><span aria-hidden="true" class="v4-track" style="--share:6.451613%"><i></i></span></td><td><span class="v4-matrix-value"><b>4</b> <span>/ 17</span></span><span aria-hidden="true" class="v4-track" style="--share:23.529412%"><i></i></span></td><td><span class="v4-matrix-value"><b>1</b> <span>/ 11</span></span><span aria-hidden="true" class="v4-track" style="--share:9.090909%"><i></i></span></td></tr><tr><th scope="row"><span class="domain-tag">환경</span>일회용품 줄이기</th><td><span class="v4-matrix-value"><b>1</b> <span>/ 31</span></span><span aria-hidden="true" class="v4-track" style="--share:3.225806%"><i></i></span></td><td><span class="v4-matrix-value"><b>12</b> <span>/ 17</span></span><span aria-hidden="true" class="v4-track" style="--share:70.588235%"><i></i></span></td><td><span class="v4-matrix-value"><b>2</b> <span>/ 11</span></span><span aria-hidden="true" class="v4-track" style="--share:18.181818%"><i></i></span></td></tr><tr><th scope="row"><span class="domain-tag">환경</span>다회용기</th><td><span class="v4-matrix-value"><b>2</b> <span>/ 31</span></span><span aria-hidden="true" class="v4-track" style="--share:6.451613%"><i></i></span></td><td><span class="v4-matrix-value"><b>15</b> <span>/ 17</span></span><span aria-hidden="true" class="v4-track" style="--share:88.235294%"><i></i></span></td><td><span class="v4-matrix-value"><b>0</b> <span>/ 11</span></span><span aria-hidden="true" class="v4-track" style="--share:0%"><i></i></span></td></tr><tr><th scope="row"><span class="domain-tag">환경</span>음식물 분리</th><td><span class="v4-matrix-value"><b>6</b> <span>/ 31</span></span><span aria-hidden="true" class="v4-track" style="--share:19.354839%"><i></i></span></td><td><span class="v4-matrix-value"><b>10</b> <span>/ 17</span></span><span aria-hidden="true" class="v4-track" style="--share:58.823529%"><i></i></span></td><td><span class="v4-matrix-value"><b>6</b> <span>/ 11</span></span><span aria-hidden="true" class="v4-track" style="--share:54.545455%"><i></i></span></td></tr><tr><th scope="row"><span class="domain-tag">환경</span>분리배출</th><td><span class="v4-matrix-value"><b>13</b> <span>/ 31</span></span><span aria-hidden="true" class="v4-track" style="--share:41.935484%"><i></i></span></td><td><span class="v4-matrix-value"><b>10</b> <span>/ 17</span></span><span aria-hidden="true" class="v4-track" style="--share:58.823529%"><i></i></span></td><td><span class="v4-matrix-value"><b>7</b> <span>/ 11</span></span><span aria-hidden="true" class="v4-track" style="--share:63.636364%"><i></i></span></td></tr><tr><th scope="row"><span class="domain-tag">경제</span>지역 업체 참여</th><td><span class="v4-matrix-value"><b>17</b> <span>/ 31</span></span><span aria-hidden="true" class="v4-track" style="--share:54.83871%"><i></i></span></td><td><span class="v4-matrix-value"><b>13</b> <span>/ 17</span></span><span aria-hidden="true" class="v4-track" style="--share:76.470588%"><i></i></span></td><td><span class="v4-matrix-value"><b>6</b> <span>/ 11</span></span><span aria-hidden="true" class="v4-track" style="--share:54.545455%"><i></i></span></td></tr><tr><th scope="row"><span class="domain-tag">사회</span>지역 주민 참여</th><td><span class="v4-matrix-value"><b>11</b> <span>/ 31</span></span><span aria-hidden="true" class="v4-track" style="--share:35.483871%"><i></i></span></td><td><span class="v4-matrix-value"><b>11</b> <span>/ 16</span></span><span aria-hidden="true" class="v4-track" style="--share:68.75%"><i></i></span></td><td><span class="v4-matrix-value"><b>5</b> <span>/ 11</span></span><span aria-hidden="true" class="v4-track" style="--share:45.454545%"><i></i></span></td></tr><tr><th scope="row"><span class="domain-tag">경제</span>가격과 운영의 투명성</th><td><span class="v4-matrix-value"><b>17</b> <span>/ 31</span></span><span aria-hidden="true" class="v4-track" style="--share:54.83871%"><i></i></span></td><td><span class="v4-matrix-value"><b>16</b> <span>/ 17</span></span><span aria-hidden="true" class="v4-track" style="--share:94.117647%"><i></i></span></td><td><span class="v4-matrix-value"><b>8</b> <span>/ 11</span></span><span aria-hidden="true" class="v4-track" style="--share:72.727273%"><i></i></span></td></tr><tr><th scope="row"><span class="domain-tag">사회</span>이동 편의성</th><td><span class="v4-matrix-value"><b>25</b> <span>/ 31</span></span><span aria-hidden="true" class="v4-track" style="--share:80.645161%"><i></i></span></td><td><span class="v4-matrix-value"><b>7</b> <span>/ 17</span></span><span aria-hidden="true" class="v4-track" style="--share:41.176471%"><i></i></span></td><td><span class="v4-matrix-value"><b>5</b> <span>/ 11</span></span><span aria-hidden="true" class="v4-track" style="--share:45.454545%"><i></i></span></td></tr>
 </tbody>
 </table>
-<p class="v4-fig-note">9월 만화축제의 지역 주민 참여에는 현장 평가 17건 중 16건이 답했습니다.</p>
-<a aria-label="친환경·지역 제품은 세 축제 모두 낮았고, 다회용기와 이동 편의성은 축제마다 갈렸습니다 자료 보기" class="v4-data-link" href="methods.html#data-comparison">자료 보기</a>
+<p class="v4-fig-note">9월 만화축제의 지역 주민 참여에는 현장 평가 17건 중 16건이 답했습니다. 일회용품 줄이기와 다회용기는 9월에 다회용기를 빌려준 협의회의 모니터링단이 평가해 축제끼리 견주지 않습니다.</p>
+<a aria-label="친환경·지역 제품은 세 축제 모두 낮았고, 이동 편의성은 축제마다 갈렸습니다 자료 보기" class="v4-data-link" href="methods.html#data-comparison">자료 보기</a>
 </figure>
 <div class="language">
 <h3>외국어 안내가 없다는 평가가 7월 31건 중 11건, 9월 답한 11건 중 5건이었습니다</h3>
 <p>10월 애니메이션페스티벌은 답한 10건 모두 ‘있음’이었고, 안내 책자에 영어를 함께 적었습니다. 9월 만화축제는 17건 중 6건이 이 질문에 답하지 않았습니다.</p>
 <figure aria-describedby="fig3-lang-desc" aria-labelledby="fig3-lang-title" class="v4-plot" id="fig3-lang">
 <figcaption>
-<span class="v4-number">그림 3</span>
+<span class="v4-number">그림 5</span>
 <span class="v4-chart-title" id="fig3-lang-title">외국어 안내가 ‘있음’이라는 평가는 7월 31건 중 20건, 10월은 답한 10건 모두였습니다</span>
 </figcaption>
 <p class="v4-sr" id="fig3-lang-desc">외국어 안내 평가에서 7월 판타스틱영화제는 있음 20건·없음 11건·답하지 않음 0건, 9월 만화축제는 있음 6건·없음 5건·답하지 않음 6건, 10월 애니메이션페스티벌은 있음 10건·없음 0건·답하지 않음 1건이었습니다.</p>
@@ -1952,175 +2380,12 @@ button { font: inherit; color: inherit; }
 </div>
 </div>
 </section>
-<!-- 4. 다회용기 -->
-<section aria-labelledby="reuse-title" class="chapter reuse" id="reusable">
-<div class="wrap">
-<p class="section-name">다회용기 실증</p>
-<h2 class="chapter-title narrow" id="reuse-title">다회용기 14,600개를 공급했고, 분실로 청구된 그릇 58개·컵 241개·컵 뚜껑 427개 외에는 모두 회수했습니다</h2>
-<dl class="resource-steps">
-<div>
-<dt>대여와 반납</dt>
-<dd>부천시지속가능발전협의회는 다회용기 대여·세척 업체 라라워시에서 다회용 그릇·컵·접시를 빌려 9월 18일부터 20일까지 푸드트럭존의 모든 푸드트럭에 제공했습니다. 반납 부스는 협의회가 운영했고, 행사장에 남은 용기는 라라워시가 거둬 갔습니다. 회수는 협의회가 현장에서 확인했습니다. 라라워시는 경기광역자활센터가 2021년 만든 다회용기 세척 브랜드로, 지역자활센터가 지점을 운영합니다.</dd>
-</div>
-<div>
-<dt>푸드트럭에서 바뀐 점</dt>
-<dd>음식과 음료를 다회용 그릇과 컵에 담았습니다. 빨대·젓가락·꼬치는 일회용품을 썼습니다.</dd>
-</div>
-<div>
-<dt>실내에 남은 과제</dt>
-<dd>박물관 식당과 카페에서는 일회용기를 썼습니다. 다음 축제에서는 실내 매장도 대여와 반납에 참여할 수 있도록 시설 운영자와 미리 협의할 필요가 있습니다.</dd>
-</div>
-</dl><figure aria-describedby="fig4-supply-desc" aria-labelledby="fig4-supply-title" class="v4-plot" id="fig4-supply">
-<figcaption>
-<span class="v4-number">그림 4</span>
-<span class="v4-chart-title" id="fig4-supply-title">라라워시에서 빌린 다회용 그릇 9,700개, 컵 4,600개, 접시 300개를 푸드트럭에 제공했습니다</span>
-</figcaption>
-<p class="v4-sr" id="fig4-supply-desc">공급 수량은 그릇 9,700개, 컵 4,600개, 접시 300개이며 업체가 분실로 청구한 수는 그릇 58개, 컵 241개, 컵 뚜껑 427개입니다.</p>
-<table class="v4-qty-table">
-<caption class="v4-sr">품목별 공급 수량 막대 (0에서 시작)</caption>
-<colgroup><col class="col-item"/><col/></colgroup>
-<tbody>
-<tr><th scope="row">그릇</th><td><div class="v4-qty-wrap"><div class="v4-qty-canvas"><span aria-hidden="true" class="v4-qty-bar" style="--share:100%"></span><span class="v4-qty-val">9,700개</span></div></div></td></tr><tr><th scope="row">컵</th><td><div class="v4-qty-wrap"><div class="v4-qty-canvas"><span aria-hidden="true" class="v4-qty-bar" style="--share:47.42268%"></span><span class="v4-qty-val">4,600개</span></div></div></td></tr><tr><th scope="row">접시</th><td><div class="v4-qty-wrap"><div class="v4-qty-canvas"><span aria-hidden="true" class="v4-qty-bar" style="--share:3.092784%"></span><span class="v4-qty-val">300개</span></div></div></td></tr>
-</tbody>
-</table>
-<div class="v4-ledger-wrap">
-<table class="v4-ledger">
-<caption>품목별 공급 수량과 업체가 분실로 청구한 수 (9월 18~20일 공개 공급 장부)</caption>
-<colgroup><col style="width:22%"/><col style="width:30%"/><col style="width:48%"/></colgroup>
-<thead>
-<tr>
-<th scope="col">품목</th>
-<th scope="col">공급 수량</th>
-<th scope="col">업체가 분실로 청구한 수</th>
-</tr>
-</thead>
-<tbody>
-<tr><th scope="row">그릇</th><td>9,700개</td><td>58개</td></tr><tr><th scope="row">컵</th><td>4,600개</td><td>241개</td></tr><tr><th scope="row">접시</th><td>300개</td><td class="is-missing">장부에 없음</td></tr><tr><th scope="row">컵 뚜껑</th><td class="is-missing">장부에 없음</td><td class="is-notable">427개</td></tr>
-</tbody>
-</table>
-</div>
-<p class="v4-fig-note">분실 수는 업체가 청구한 수량입니다. 공개 장부에는 품목별 회수 수량, 접시 분실 수량, 컵 뚜껑 공급 수량이 적혀 있지 않습니다.</p>
-<a aria-label="다회용기 공급 장부 자료 보기" class="v4-data-link" href="methods.html#data-supply">자료 보기</a>
-</figure><section aria-labelledby="sept-bowls-title" class="pilot-carbon" id="sept-bowls">
-<p class="section-name">그릇 전환의 탄소 효과 · 조건부 추정</p>
-<h3 id="sept-bowls-title">다회용 그릇에 담은 한 끼가 일회용 종이그릇 하나를 대신했다면</h3>
-<p>유럽 연구의 회수·세척 조건에서는 다회용 그릇에 담은 한 끼가 일회용 코팅 종이그릇보다 온실가스를 약 19g 덜 냈습니다.</p>
-<table class="bowl-scenarios">
-<caption>일회용 종이그릇을 대신한 식사 수에 따른 추정치</caption>
-<thead><tr><th scope="col">가정</th><th scope="col">일회용 종이그릇을 대신한 식사</th><th scope="col">온실가스 감소 추정</th></tr></thead>
-<tbody><tr><th scope="row">공급량 전부</th><td>9,700인분</td><td><strong>약 180kg CO₂e</strong></td></tr>
-<tr><th scope="row">공급량 절반</th><td>4,850인분</td><td>약 90kg CO₂e</td></tr></tbody></table>
-<p>다회용기를 쓰지 않았다면 어떤 일회용기를 썼을지는 기록돼 있지 않아, 일회용 종이그릇을 썼다고 가정했습니다.</p>
-<a class="v4-data-link" href="methods.html#september-bowls">일회용 종이그릇의 규격과 세척 조건, 계산식 보기</a>
-</section><section aria-labelledby="sept-carbon-title" class="pilot-carbon" id="sept-carbon">
-<p class="section-name">컵 전환의 탄소 효과 · 조건부 추정</p>
-<h3 id="sept-carbon-title">컵 4,600개가 일회용 컵을 한 번씩 대신했다면</h3>
-<p>국내 연구(커피전문점·패스트푸드 대상)에서 대여 컵을 회수율 80%로 평균 다섯 번 쓸 때, 음료 한 잔당 온실가스 배출량은 일회용 플라스틱 컵보다 8.50g 적었습니다. 컵 생산과 세척, 운송, 폐기까지 포함한 값입니다.</p>
-<p class="pilot-calc"><strong>39.1<span>kg CO₂e</span></strong><span>컵 4,600개 × 한 잔당 8.50g 차이</span></p>
-<p>만화축제에 공급한 컵 수에 연구 조건을 적용한 추정치입니다. 현장에서 일회용 컵을 대신한 횟수와 대여 컵의 누적 사용 횟수는 장부에 없습니다. <a href="#sept-bowls">그릇은 위의 유럽 연구 조건으로 따로 계산했습니다.</a> 접시는 모양과 재질에 맞는 비교 기준을 확인할 때까지 추정에서 제외합니다.</p>
-<a class="v4-data-link" href="methods.html#september-carbon">컵의 사용 횟수에 따른 계산과 출처 보기</a></section>
-<section aria-labelledby="survey-title" class="survey-block">
-<h3 id="survey-title">설문 참여자 795건 중 661건이 다음에도 다회용기를 이용하고 싶다고 답했습니다</h3>
-<div class="pilot-survey"><p>‘다음에도 이용하고 싶다’ 질문에 <strong>795건 중 661건(83.1%)</strong>이 4·5점을 주었습니다. 같은 점수만 고른 응답을 빼면 571건 중 476건(83.4%)입니다.</p>
-<p class="sample-note">설문은 다회용기 반납 부스 옆에서 받았고, 참여자에게 경품을 제공했습니다.</p>
-<a class="v4-data-link" href="methods.html#survey-intention">다음 이용 의향을 물은 문항 보기</a>
-</div>
-<figure aria-describedby="fig5-survey-desc" aria-labelledby="fig5-survey-title" class="v4-plot" id="fig5-survey">
-<figcaption>
-<span class="v4-number">그림 5</span>
-<span class="v4-chart-title" id="fig5-survey-title">같은 점수만 고른 응답을 빼도 다회용기 사용 찬성은 83.9%로 유지됐고, 언어·이동 평가는 낮아졌습니다</span>
-</figcaption><p class="survey-context">‘다회용기를 축제에 사용하는 것’ 질문에는 <strong>795건 중 664건(83.5%)</strong>이 4·5점을 주었습니다.</p>
-<p class="v4-sr" id="fig5-survey-desc">전체 795건과 동일 점수 응답 224건을 제외한 571건 순서로, 다회용기 사용 83.5%와 83.9%, 언어·문화 장벽 없이 참여 68.3%와 62.7%, 이동약자 시설·안내 65.2%와 58.3%입니다.</p>
-<div aria-hidden="true" class="v4-dot-legend">
-<span><i class="v4-dot-sample"></i>전체 795건</span>
-<span><i class="v4-dot-sample is-open"></i>동일 점수 제외 571건</span>
-</div>
-<div aria-hidden="true" class="v4-mobile-scale"><span>0%</span><span>50%</span><span>100%</span></div>
-<table class="v4-survey">
-<caption class="v4-sr">전체 응답과 같은 점수만 고른 응답을 제외한 뒤의 4·5점 선택 비율</caption>
-<thead>
-<tr>
-<th scope="col">응답 범위</th>
-<th scope="col">
-<div class="v4-survey-scale">
-<span aria-hidden="true" class="v4-survey-ticks"><span>0%</span><span>50%</span><span>100%</span></span>
-<span class="v4-survey-pct-hd">비율</span>
-</div>
-</th>
-<th scope="col">건수 / 전체</th>
-</tr>
-</thead>
-<tbody><tr class="v4-question"><th colspan="3" scope="rowgroup">다회용기 사용<span>“다회용기를 축제에 사용하는 것에 대해 어떻게 생각하시나요”</span></th></tr><tr><th scope="row">전체 795건</th><td><div class="v4-dot-cell"><span aria-hidden="true" class="v4-dot" style="--share:83.522013%"><i></i></span><strong>83.5%</strong></div></td><td>664 / 795건</td></tr><tr><th scope="row">동일 점수 제외 571건</th><td><div class="v4-dot-cell"><span aria-hidden="true" class="v4-dot v4-open" style="--share:83.887916%"><i></i></span><strong>83.9%</strong></div></td><td>479 / 571건</td></tr></tbody><tbody><tr class="v4-question"><th colspan="3" scope="rowgroup">언어·문화 장벽 없이 참여<span>“이주민, 다문화 가정, 외국인, 그 외 다양한 문화적 배경을 가진 참여자 등이 소외감이나 언어적 장벽 없이 축제에 참여할 수 있었다고 생각하시나요?”</span></th></tr><tr><th scope="row">전체 795건</th><td><div class="v4-dot-cell"><span aria-hidden="true" class="v4-dot" style="--share:68.301887%"><i></i></span><strong>68.3%</strong></div></td><td>543 / 795건</td></tr><tr><th scope="row">동일 점수 제외 571건</th><td><div class="v4-dot-cell"><span aria-hidden="true" class="v4-dot v4-open" style="--share:62.697023%"><i></i></span><strong>62.7%</strong></div></td><td>358 / 571건</td></tr></tbody><tbody><tr class="v4-question"><th colspan="3" scope="rowgroup">이동약자 시설·안내<span>“장애인, 노약자, 임산부 등 이동 약자들이 축제 공간을 이용하는 데 불편함이 없도록 경사로, 전용 좌석, 안내 등이 잘 제공되었다고 생각하시나요?”</span></th></tr><tr><th scope="row">전체 795건</th><td><div class="v4-dot-cell"><span aria-hidden="true" class="v4-dot" style="--share:65.157233%"><i></i></span><strong>65.2%</strong></div></td><td>518 / 795건</td></tr><tr><th scope="row">동일 점수 제외 571건</th><td><div class="v4-dot-cell"><span aria-hidden="true" class="v4-dot v4-open" style="--share:58.318739%"><i></i></span><strong>58.3%</strong></div></td><td>333 / 571건</td></tr></tbody>
-</table>
-<p class="v4-fig-note">5점 문항 15개에서 모두 같은 점수를 고른 응답 224건을 제외한 571건과 전체 795건을 나란히 비교했습니다.</p>
-<a aria-label="설문 응답 비교 자료 보기" class="v4-data-link" href="methods.html#data-survey">자료 보기</a>
-</figure>
-</section>
-</div>
-</section>
-<!-- 5. 부천시에 제안 -->
-<section aria-labelledby="city-title" class="chapter city" id="city">
-<div class="wrap">
-<p class="section-name">부천시에 제안</p>
-<h2 class="chapter-title narrow" id="city-title">2027년에는 다회용기 전환을 핵심 과제로 삼고 다음 실증사업을 정해 주세요</h2>
-<p>부천시는 ‘지역축제 중 다회용기 의무 시행 행사 수’를 정책 지표로 삼았습니다. 만화축제의 대여·반납 경험을 바탕으로, 어떤 조건을 축제 운영계획에 담을지 제안합니다. <a class="evidence-link" href="methods.html#city-reuse">다회용기 의무 시행 행사 수의 집계 기준 보기</a></p>
-<ol class="city-list">
-<li>
-<h3 id="plan-reuse">다회용기 사용을 축제 운영계획의 기본 조건으로 정하기</h3>
-<p class="city-explanation">식음 부스나 급수대가 있는 축제부터 어떤 용기를 빌려주고 어디서 돌려받을지 운영계획에 정해 주세요. <a href="#reusable">만화축제 다회용기 대여 결과와 설문 <span class="nowrap">보기 ↑</span></a><a href="#annual-plan">연간 전환 효과 추정 보기</a></p>
-<dl>
-<div><dt>근거</dt><dd>만화축제 다회용기 대여 실증과 현장 설문, 부천시 지속가능발전 추진계획</dd></div>
-<div class="is-owner"><dt>주체</dt><dd>부천시, 주최 측</dd></div>
-<div><dt>조건</dt><dd>식음 부스나 참가자 급수대가 있는 축제부터</dd></div>
-<div><dt>확인할 수치</dt><dd>다회용기 사용 조건을 넣은 행사 수</dd></div>
-</dl>
-</li>
-<li>
-<h3 id="agree-shops">다회용기 대여·반납을 행사장 곳곳과 축제 연계 시설까지 넓히기</h3>
-<p class="city-explanation">만화축제에서는 야외 푸드트럭에서 다회용기를 썼고, 박물관 안 식당과 카페에서는 일회용기를 썼습니다. 주최 측과 시설 운영자가 야외 부스, 박물관 식당·카페, 영화관 매점 가운데 어디서 다회용기를 제공할지 함께 정해 주세요. 반납 장소는 관객이 행사장과 시설 사이를 오가는 길에 마련해 주세요. <a href="#comics">만화축제·영화제 현장 결과 <span class="nowrap">보기 ↑</span></a></p>
-<dl>
-<div><dt>근거</dt><dd>만화축제 푸드트럭과 박물관 식당·카페의 사용 차이, 영화관·상설 매장 관찰</dd></div>
-<div class="is-owner"><dt>주체</dt><dd>주최 측, 시설 운영자</dd></div>
-<div><dt>조건</dt><dd>참여할 부스·매장과 관객이 오가는 길의 반납 장소 정하기</dd></div>
-<div><dt>확인할 수치</dt><dd>참여한 부스·매장 수와 반납 장소 수</dd></div>
-</dl>
-</li>
-<li>
-<h3 id="next-pilot">모니터링단 의견을 바탕으로 다음 실증사업을 골라 시행하기</h3>
-<p class="city-explanation">2027년 실증사업을 고를 때 <a href="#road">로드레이스 급수대 다회용 컵</a>, 외국어 안내, 이동 여건을 후보로 놓고, 시험할 장소와 결과를 확인할 방법을 사업 전에 정해 주세요.</p>
-<dl>
-<div><dt>근거</dt><dd>올해 축제별 현장 평가와 모니터링단 의견</dd></div>
-<div class="is-owner"><dt>주체</dt><dd>부천시, 주최 측</dd></div>
-<div><dt>조건</dt><dd>시험할 장소와 결과를 확인할 방법을 사업 전에 정하기</dd></div>
-<div><dt>확인할 수치</dt><dd>시험한 장소 수와 시험 전후 현장 평가 결과</dd></div>
-</dl>
-</li>
-</ol><section aria-labelledby="annual-title" class="annual-plan" id="annual-plan">
-<p class="section-name">2027년 연간 전환 제안 · 조건부 추정</p>
-<h3 id="annual-title">세 행사의 푸드트럭에서 9일간 다회용기를 쓴다면</h3>
-<p>2026년 복사골예술제는 나흘간, 판타스틱영화제와 함께 열린 위조이 치맥축제는 이틀간, 만화축제는 사흘간 열렸습니다. 세 곳 모두 푸드트럭을 운영했습니다. 2027년에도 같은 기간 운영한다고 가정했습니다.</p>
-<table class="bowl-scenarios annual-table">
-<caption>만화축제에서 하루 평균 공급한 양을 기준으로 한 연간 추정</caption>
-<thead><tr><th scope="col">하루 대체 목표</th><th scope="col">대신한 일회용 종이그릇</th><th scope="col">대신한 일회용 플라스틱 컵</th><th scope="col">연간 온실가스 감소</th></tr></thead>
-<tbody>
-<tr><th scope="row">기준의 절반</th><td>14,550개</td><td>6,900개</td><td>약 0.34t CO₂e</td></tr>
-<tr><th scope="row">기준과 같은 양</th><td>29,100개</td><td>13,800개</td><td><strong>약 0.67t CO₂e</strong></td></tr>
-</tbody></table>
-<p><strong>세 행사에서 일회용 종이그릇 29,100개와 일회용 플라스틱 컵 13,800개를 실제로 대신하면, 한 해 약 0.67t CO₂e를 줄일 수 있습니다.</strong> 이 가운데 약 0.22t은 2026년에 이미 다회용기를 쓴 만화축제 몫이고, 새로 넓히는 두 행사 몫은 약 0.45t입니다. 그릇은 유럽 연구의 세척·회수 조건, 컵은 국내 연구의 회수율 80%·평균 5회 사용 조건을 적용한 값입니다.</p>
-<p>이 계산은 같은 음식을 모두 일회용기에 담았을 때와 비교한 값입니다. 부천시가 새로 줄인 양을 확인하려면 이미 다회용기를 쓰던 매장과 새로 전환한 매장의 제공 건수를 따로 세어야 합니다.</p>
-<div class="annual-sources"><a href="methods.html#annual-method">행사별 운영일과 계산식 보기</a></div>
-<h4>부천시가 주최·주관하거나 후원한 주요 행사는 행사명 기준 최소 13건입니다</h4>
-<p>문체부의 2026년 지역축제 개최계획에는 부천 축제가 10건 올라 있고, 체육·시민 행사까지 살펴 13건을 확인했습니다. 만화축제는 시의 역할이 공식 자료로 확인되지 않아 13건에는 넣지 않았습니다. 두 목록에는 같은 행사가 들어 있습니다. 시가 후원한 로드레이스의 급수대와 시가 주최한 다문화축제의 음식 체험 부스도 다음 적용처로 검토할 수 있습니다.</p>
-<div class="annual-sources"><a href="methods.html#city-events">행사별 부천시 역할과 출처 보기</a></div>
-</section>
-</div>
-</section>
 </main>
 <footer class="site-footer">
 <div class="wrap">
 <a class="footer-main-link" href="methods.html">자료와 방법 보기 →</a>
 <div class="footer-right">
-<p class="footer-meta">부천시지속가능발전협의회 · 공개 전 검토본 · v12</p>
+<p class="footer-meta">부천시지속가능발전협의회 · 공개 전 검토본 · v17</p>
 <a class="top-link" href="#overview">맨 위로 ↑</a>
 </div>
 </div>
